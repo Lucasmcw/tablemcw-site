@@ -217,11 +217,13 @@ h1, h2, h3 { margin: 0; }
 .notfound { padding-top: 96px; padding-bottom: 120px; display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
 
 /* Prototype Academy */
-.acad-hero { padding-top: 96px; padding-bottom: 88px; display: flex; justify-content: center; text-align: center; }
+.acad-hero { padding-top: 72px; padding-bottom: 80px; display: grid; grid-template-columns: 360px minmax(0, 1fr); gap: 40px 56px; align-items: center; text-align: center; }
+.acad-photo { background: var(--green); display: flex; align-items: flex-end; justify-content: center; padding-top: 28px; }
+.acad-photo img { display: block; width: 100%; height: auto; }
 .acad-hero-text { display: flex; flex-direction: column; align-items: center; gap: 28px; }
 .acad-hero .acad-actions { justify-content: center; }
 .acad-hero .acad-lede { text-wrap: balance; }
-.acad-title { font-size: 64px; line-height: 1.08; font-weight: 900; font-stretch: 125%; letter-spacing: -.005em; color: var(--green); margin: 8px 0 12px; }
+.acad-title { font-size: 47px; line-height: 1.1; font-weight: 900; font-stretch: 125%; letter-spacing: -.005em; color: var(--green); margin: 8px 0 12px; }
 .acad-name { margin: 0; font-weight: 850; font-stretch: 125%; font-size: 17px; letter-spacing: .02em; color: var(--ink); }
 .acad-actions { align-items: center; gap: 12px 24px !important; }
 .acad-yes { font-weight: 850; font-stretch: 115%; font-size: 20px; padding: 16px 28px; }
@@ -266,9 +268,11 @@ h1, h2, h3 { margin: 0; }
 .acad-fine { margin: 16px 0 0; font-size: 14px; color: var(--muted); }
 .field textarea { resize: vertical; min-height: 110px; }
 .field textarea::placeholder { color: inherit; opacity: .6; }
-@media (max-width: 1100px) { .acad-title { font-size: 52px; } }
+@media (max-width: 1100px) { .acad-hero { grid-template-columns: 280px minmax(0, 1fr); gap: 40px; } .acad-title { font-size: 38px; } }
 @media (max-width: 900px) {
   .acad-br { display: none; }
+  .acad-hero { grid-template-columns: minmax(0, 1fr); justify-items: center; }
+  .acad-photo { width: min(260px, 70%); }
   .acad-story { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 700px) {
