@@ -4,7 +4,7 @@ Context for Claude (or any developer) picking up work on tablemcw.com. Owner: Lu
 
 ## Rules that never change
 1. **No AI-generated illustrations or significant iconography.** Only real art (Dylan Chase's Acres art, Carson Olesch's art when ready), real photos of prototypes, and typography. Simplify or drop an animation rather than fake art.
-2. **Self-sustaining, no AI at runtime.** Plain HTML/CSS/JS, no framework, no build step, no AI calls. Anyone must be able to edit it.
+2. **Self-sustaining, no AI at runtime.** Plain HTML/CSS/JS (plus the one small Worker file for forms), no framework, no build step, no AI calls. Anyone must be able to edit it.
 3. **Prototypes are never publicly playable.** Publishers see the sell sheet and request a demo (that's how Lucas collects publisher emails). Sell sheets are public, no contact info needed.
 4. **Nothing depends on Allplay.** Lucas works at Allplay; no TableMCW file, account or repo may live in an Allplay account. Use lucas@tablemcw.com (Google) and GitHub `Lucasmcw`.
 5. Follow the project's anti-"AI aesthetic" design directive: no purple/blue gradients, glass cards, emoji, generic icon sets, centered-everything hero sections.
@@ -18,7 +18,8 @@ Context for Claude (or any developer) picking up work on tablemcw.com. Owner: Lu
 | Live (temporary) | https://tablemcw.lucasmcwhir.workers.dev — tablemcw.com still points at Wix until the domain is moved |
 | Game text | Google Sheet "TableMCW Games" (id `17zSuYSJf-rwBrDWGg5ukdhcAfzYOR7LEsPflgT1bUPo`, tab `Games`), Drive of lucas@tablemcw.com. Published CSV link is in `public/js/config.js` |
 | Game working files | Drive folder "TableMCW Website/Games/<game-id>/" (private). Site pictures are copied into `public/assets/games/<game-id>/` |
-| Settings | `public/js/config.js` (Sheet link, form endpoint, contact email, stage columns, `HIDE_STATUS`) |
+| Settings | `public/js/config.js` (Sheet link, Turnstile site key, contact email, stage columns, `HIDE_STATUS`) |
+| Form handler | `src/worker.js` (only `/api/*`), D1 database `tablemcw-forms` |
 | Handbook for Lucas | `README.md` (plain English) |
 | Design mockups | claude.ai artifacts: home page canvas `ba9d1feb-9dec-40bd-9bba-cf5ec8f2b730`, game page template `f094e8a5-3225-4cde-ad02-b81acb54ace9`, brand kit `b4991bfc-7947-45f6-a869-5ea25e932edb`, logo animation `f3b92bd4-198b-41d1-880d-b7a6dc51af06` |
 
@@ -27,7 +28,7 @@ Context for Claude (or any developer) picking up work on tablemcw.com. Owner: Lu
 - `public/game.html` — one template for every game. `/games/<id>` is rewritten to it by `public/_redirects` (`/games/* /game 200`); `js/game.js` fills it from the Sheet row with that id. Empty cells hide their section.
 - `game.js` sets `<body data-game="<id>">`, so one game can get its own look in `site.css` without touching the others. Acres uses it: log buttons (`assets/acres/log.webp`, 9-slice border-image), Alfa Slab title, the ink truck parked above its stage, and three of Dylan's action icons under "About the game".
 - `js/games.js` loads the Sheet CSV, falls back to `public/data/games.csv`, and has helpers (`gameHelpers.el`, `.chips` (players/time/ages list), `.safeUrl`, `.pageUrl`, `.stageColor`). Always build DOM with `textContent`, never `innerHTML` with Sheet data.
-- `js/forms.js` handles every `<form data-form="…">`: POSTs to `FORM_ENDPOINT` if set, else opens a mailto to `CONTACT_EMAIL`. Include the hidden `_gotcha` honeypot.
+- `js/forms.js` handles every `<form data-form="…">`: runs an invisible Turnstile check and POSTs to `/api/form` (`src/worker.js`), which saves to D1. New form names must be added to `FORMS` in `src/worker.js`. Include the hidden `_gotcha` honeypot. `data-download` shows a download link after success.
 - Fonts are self-hosted in `public/assets/fonts` (Archivo variable, Alfa Slab One). Don't add Google Fonts links.
 - `public/404.html` is served for unknown paths (`not_found_handling: 404-page`).
 
@@ -38,10 +39,10 @@ Context for Claude (or any developer) picking up work on tablemcw.com. Owner: Lu
 - **Check before pushing:** load the page at desktop (1440) and phone (390) widths; no horizontal scroll, no console errors.
 
 ## Open to-dos (Dec 2026)
-- Forms: Lucas to create a Formspree (or similar) form with contact@tablelm.com; paste endpoint into `FORM_ENDPOINT`.
+- Forms: built in-house (Dec 13): `src/worker.js` → D1 `tablemcw-forms` (id cba70e0b-cb4f-46d8-a888-d56bcb223924), Turnstile (invisible, secret `TURNSTILE_SECRET` on the Worker). Email copies to Lucas wait on the domain move (README → Forms). No outside form service.
 - Domain: move tablemcw.com DNS to Cloudflare, add custom domains `tablemcw.com` + `www` to the Worker.
 - Content gaps in the Sheet: Vacancy how-to-play; Push Luck Sudoku and Wondrous details; Wondrous buy link.
 - Dark Forest sell sheet needs a clean version (still says "Play online!", has a personal Gmail and typos).
 - Acres how-to-play video (the button links to youtube.com/@TableMCW until it exists).
 - Not built yet: Videos page (nav links to YouTube), About page.
-- Prototype Academy page (`public/prototype-academy.html`, Dec 13): built. Its two forms (`academy` help request, `toolkit` email signup) go through `forms.js` like the others; until `FORM_ENDPOINT` is set, Lucas sends the Toolkit PDF by hand. Update the template table and step links as videos and templates go live. (BoardGameGeek link: done, `bgg_link` column.)
+- Prototype Academy page (`public/prototype-academy.html`, Dec 13): built. Its two forms (`academy` help request, `toolkit` signup that reveals `/downloads/prototype-academy-toolkit.pdf`) go through `forms.js` like the others. Update the template table and step links as videos and templates go live. (BoardGameGeek link: done, `bgg_link` column.)

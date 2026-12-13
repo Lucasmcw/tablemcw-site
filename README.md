@@ -85,12 +85,25 @@ Every few months, download the Sheet as CSV and replace `public/data/games.csv` 
 
 ## Forms
 
-The publisher demo forms and the "stay up to date" sign-ups send their answers to the address in `FORM_ENDPOINT` in `public/js/config.js`. Any form service that accepts a normal form post works; Formspree (formspree.io) has a free plan and its own dashboard and email notifications:
+Every form on the site (publisher demo requests, game-page requests, "stay up to date", the Prototype Academy help request and the Toolkit download) is handled by the site itself, no outside service:
 
-1. Make a free Formspree account with contact@tablelm.com and create a form.
-2. Copy its endpoint (looks like `https://formspree.io/f/abcdwxyz`) into `FORM_ENDPOINT`.
+- **The code:** `src/worker.js`. It runs only for addresses starting with `/api/`. It checks the visitor is human (Cloudflare Turnstile, invisible), then saves the answers.
+- **Where answers go:** Cloudflare → **Storage & databases → D1 → `tablemcw-forms`**, table `submissions` (one row per form sent: date, form, email, name, page, and all answers). To read them: open the database → **Console** → run `SELECT * FROM submissions ORDER BY id DESC;`. To export the Toolkit list for an email tool later: `SELECT email, created_at FROM submissions WHERE form = 'toolkit';`.
+- **The Toolkit PDF:** `public/downloads/prototype-academy-toolkit.pdf`. Replace that file (same name) to update it. The download button appears after someone enters their email.
+- **Spam check:** Turnstile widget "tablemcw.com forms" (Cloudflare → Turnstile). Its public key is `TURNSTILE_SITE_KEY` in `js/config.js`; its secret is stored on the Worker as the secret `TURNSTILE_SECRET`. If you add a new domain, add it to the widget's hostnames.
+- **Adding a form:** give it `data-form="name"` and add that name to the `FORMS` list at the top of `src/worker.js`.
 
-Until `FORM_ENDPOINT` is filled in, the forms open the visitor's email app with a message to contact@tablelm.com, so nothing is lost.
+### Turn on email copies (after tablemcw.com is on Cloudflare)
+
+Each submission can also be emailed to you. This needs the domain on Cloudflare first.
+
+1. Cloudflare → **Email → Email Sending** → onboard `tablemcw.com`. Add the address you want copies sent to as a verified destination (free plan only sends to verified addresses, which is all this needs).
+2. In `wrangler.jsonc` add:
+   ```
+   "send_email": [{ "name": "EMAIL" }],
+   "vars": { "NOTIFY_TO": "you@yourdomain.com", "NOTIFY_FROM": "forms@tablemcw.com" }
+   ```
+3. Push. Until then everything is still saved in D1; nothing is lost.
 
 ## Hosting (Cloudflare + GitHub)
 

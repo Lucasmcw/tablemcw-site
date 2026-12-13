@@ -1,22 +1,60 @@
-/* Sends the site's forms. With FORM_ENDPOINT set in config.js, answers go
-   to your form service. Without it, the visitor's email app opens instead. */
+/* Sends the site's forms to the form handler (src/worker.js → /api/form),
+   which saves them in Cloudflare and emails Lucas a copy.
+   A form with data-download="/path/file.pdf" shows that download link after a successful send.
+   Spam check: Cloudflare Turnstile, invisible, site key in config.js. */
 (function () {
   var cfg = window.TABLEMCW || {};
+  var ENDPOINT = cfg.FORM_ENDPOINT || '/api/form';
+  var forms = document.querySelectorAll('form[data-form]');
+  if (!forms.length) return;
+
+  // Turnstile: one invisible check per form. Loaded only on pages that have a form.
+  var widgets = new Map();
+  if (cfg.TURNSTILE_SITE_KEY) {
+    window.tablemcwTurnstile = function () {
+      forms.forEach(function (form) {
+        var box = document.createElement('div');
+        box.className = 'ts-box';
+        form.appendChild(box);
+        try { widgets.set(form, window.turnstile.render(box, { sitekey: cfg.TURNSTILE_SITE_KEY, action: form.getAttribute('data-form') })); } catch (e) {}
+      });
+    };
+    var s = document.createElement('script');
+    s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=tablemcwTurnstile';
+    s.async = true; s.defer = true;
+    document.head.appendChild(s);
+  }
+
+  function token(form) {
+    var id = widgets.get(form);
+    if (id === undefined || !window.turnstile) return Promise.resolve('');
+    return new Promise(function (resolve) {
+      var tries = 0;
+      (function check() {
+        var t = window.turnstile.getResponse(id);
+        if (t || tries++ > 40) return resolve(t || '');
+        setTimeout(check, 150);
+      })();
+    });
+  }
 
   function status(form, msg, ok) {
     var s = form.querySelector('.form-status');
     if (!s) return;
     s.textContent = msg;
-    s.className = 'form-status ' + (ok ? 'is-ok' : 'is-err');
+    s.className = s.className.replace(/\s*is-(ok|err)/g, '') + (ok ? ' is-ok' : ' is-err');
   }
 
-  function summary(form) {
-    var lines = [];
-    new FormData(form).forEach(function (v, k) {
-      if (k.charAt(0) === '_' || !String(v).trim()) return;
-      lines.push(k.charAt(0).toUpperCase() + k.slice(1) + ': ' + v);
-    });
-    return lines.join('\n');
+  function showDownload(form) {
+    var href = form.getAttribute('data-download');
+    var s = form.querySelector('.form-status');
+    if (!href || !s) return;
+    var a = document.createElement('a');
+    a.href = href;
+    a.setAttribute('download', '');
+    a.className = 'btn btn-ink form-download';
+    a.textContent = form.getAttribute('data-download-label') || 'Download';
+    s.appendChild(a);
   }
 
   document.addEventListener('submit', function (e) {
@@ -24,33 +62,31 @@
     if (!form) return;
     e.preventDefault();
     if (!form.reportValidity()) return;
-    var hp = form.querySelector('[name="_gotcha"]');
-    if (hp && hp.value) return;
-    var subject = form.getAttribute('data-subject') || 'Message from tablemcw.com';
-
-    if (!cfg.FORM_ENDPOINT) {
-      var href = 'mailto:' + (cfg.CONTACT_EMAIL || '') +
-        '?subject=' + encodeURIComponent(subject) +
-        '&body=' + encodeURIComponent(summary(form));
-      window.location.href = href;
-      status(form, 'Your email app should open with the message ready to send.', true);
-      return;
-    }
-
     var btn = form.querySelector('[type="submit"]');
     if (btn) btn.disabled = true;
-    var data = new FormData(form);
-    data.append('_subject', subject);
-    data.append('form', form.getAttribute('data-form'));
-    fetch(cfg.FORM_ENDPOINT, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
-      .then(function (r) {
-        if (!r.ok) throw new Error(r.status);
-        form.reset();
-        status(form, form.getAttribute('data-thanks') || 'Thanks! I’ll be in touch soon.', true);
-      })
-      .catch(function () {
-        status(form, 'That didn’t go through. Please email ' + (cfg.CONTACT_EMAIL || 'me') + ' instead.', false);
-      })
-      .then(function () { if (btn) btn.disabled = false; });
+    status(form, 'Sending…', true);
+
+    token(form).then(function (t) {
+      var data = new FormData(form);
+      data.set('form', form.getAttribute('data-form'));
+      if (t) data.set('cf-turnstile-response', t);
+      return fetch(ENDPOINT, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+    }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (out) {
+        if (!r.ok || !out.ok) throw new Error(out.error || r.status);
+      });
+    }).then(function () {
+      form.reset();
+      status(form, form.getAttribute('data-thanks') || 'Thanks! I’ll be in touch soon.', true);
+      showDownload(form);
+    }).catch(function (err) {
+      var msg = String(err && err.message || '');
+      status(form, /email address/.test(msg) ? 'Please check your email address.' :
+        'That didn’t go through. Please try again, or email ' + (cfg.CONTACT_EMAIL || 'me') + '.', false);
+    }).then(function () {
+      if (btn) btn.disabled = false;
+      var id = widgets.get(form);
+      if (id !== undefined && window.turnstile) try { window.turnstile.reset(id); } catch (e) {}
+    });
   });
 })();

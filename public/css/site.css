@@ -139,6 +139,9 @@ h1, h2, h3 { margin: 0; }
 .checks input { width: 20px; height: 20px; accent-color: var(--gold); }
 .form-status { margin: 0; font-weight: 700; min-height: 1.5em; }
 .form-status.is-err { color: #FFB4A8; }
+.ts-box { display: none; }
+.form-download { display: flex; width: fit-content; margin-top: 12px; }
+.form-status.is-ok { color: inherit; }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 @media (max-width: 560px) { .fields { grid-template-columns: minmax(0, 1fr); } }
 
