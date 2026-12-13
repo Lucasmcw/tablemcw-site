@@ -42,6 +42,7 @@ Everything below exists in `public/css/site.css`. Reuse these before writing new
 | `.footer`, `.footer-row`, `.footer-brand`, `.footer-col`, `.footer-small` | Footer (copy from any page) |
 | `.acad-*` | Prototype Academy page: `.acad-hero` (question headline), `.acad-proof` (number row), `.acad-story`/`.acad-path`, `.acad-steps` (ruled numbered list), `.acad-table` |
 | `.v-*` | Videos page: `.v-stage` (green band with `.v-player`), `.v-grid`/`.v-card` featured videos, `.v-tt-*` TikTok section (TikTok's own profile widget), `.v-follow` platform rows |
+| `.ab-*` | About page: `.ab-hero`, `.ab-story`, `.ab-glance` (reuses `.glance`), `.ab-credits`/`.ab-credit-list` (ruled title list), `.ab-close` (green closing line) |
 | `.notfound` | Simple centered message block (404, empty states) |
 | `[hidden]` | Always hides, even on flex elements |
 

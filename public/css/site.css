@@ -349,3 +349,45 @@ h1, h2, h3 { margin: 0; }
   .v-h2 { font-size: 32px; }
 }
 @media (prefers-reduced-motion: reduce) { .v-thumb img { transition: none; } }
+
+/* About page (/about). Reads like a game page with Lucas as the game: title, story, the same At a glance table, then credits. */
+.ab-hero { padding-top: 64px; padding-bottom: 72px; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 40px 64px; align-items: end; }
+.ab-hero-text { display: flex; flex-direction: column; gap: 20px; padding-bottom: 8px; }
+.ab-kicker { margin: 0; font-size: 13px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #A35F14; }
+.ab-hero h1 { font-size: 72px; line-height: .98; font-weight: 900; font-stretch: 125%; letter-spacing: -.01em; text-wrap: balance; }
+.ab-lede { margin: 0; max-width: 30em; font-size: 20px; line-height: 1.5; }
+.ab-h2 { font-size: 40px; line-height: 1.06; font-weight: 850; font-stretch: 122%; }
+.ab-band { background: #EAE7DB; }
+.ab-story { padding-top: 80px; padding-bottom: 80px; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 24px 64px; }
+.ab-story-text { display: flex; flex-direction: column; gap: 18px; }
+.ab-story-text p { margin: 0; max-width: 36em; font-size: 18px; }
+.ab-glance { padding-top: 80px; padding-bottom: 80px; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 24px 64px; }
+.ab-glance .glance a { color: var(--green); font-weight: 700; }
+.ab-glance .glance tr:last-child th, .ab-glance .glance tr:last-child td { border-bottom: 1px solid #D9D6C8; }
+.ab-credits { padding-top: 80px; padding-bottom: 80px; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 24px 64px; }
+.ab-credits-head { display: flex; flex-direction: column; gap: 14px; }
+.ab-credits-head p { margin: 0; color: var(--muted); max-width: 24em; }
+.ab-credit-list { list-style: none; margin: 0; padding: 0; grid-column: 2; grid-row: 1 / span 2; }
+.ab-credit-list li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 24px; padding: 18px 0; border-top: 1px solid #C9C5B5; }
+.ab-credit-list li:last-child { border-bottom: 1px solid #C9C5B5; }
+.ab-credit-title { font-size: 30px; line-height: 1.1; font-weight: 900; font-stretch: 125%; }
+.ab-credit-kind { font-size: 13px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); }
+.ab-more { align-self: start; font-weight: 800; color: var(--green); }
+.ab-more:hover { color: #A35F14; }
+.ab-close { padding-top: 72px; padding-bottom: 72px; display: flex; flex-direction: column; gap: 12px; }
+.ab-close-line { margin: 0; font-size: 40px; line-height: 1.1; font-weight: 850; font-stretch: 122%; color: var(--gold); max-width: 18em; }
+.ab-close-ref { margin: 0; font-size: 18px; max-width: 34em; }
+.ab-close-ref span { display: block; margin-top: 6px; font-size: 13px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; opacity: .8; }
+
+@media (max-width: 900px) {
+  .ab-hero, .ab-story, .ab-glance, .ab-credits { grid-template-columns: minmax(0, 1fr); }
+  .ab-credit-list { grid-column: auto; grid-row: auto; }
+  .ab-photo { width: min(320px, 80%); }
+}
+@media (max-width: 560px) {
+  .ab-hero { padding-top: 40px; }
+  .ab-hero h1 { font-size: 48px; }
+  .ab-h2, .ab-close-line { font-size: 32px; }
+  .ab-credit-title { font-size: 24px; }
+  .ab-story, .ab-glance, .ab-credits { padding-top: 56px; padding-bottom: 56px; }
+}

@@ -31,6 +31,7 @@ Context for Claude (or any developer) picking up work on tablemcw.com. Owner: Lu
 - `js/forms.js` handles every `<form data-form="…">`: runs an invisible Turnstile check and POSTs to `/api/form` (`src/worker.js`), which saves to D1. New form names must be added to `FORMS` in `src/worker.js`. Include the hidden `_gotcha` honeypot. `data-download` shows a download link after success.
 - Fonts are self-hosted in `public/assets/fonts` (Archivo variable, Alfa Slab One). Don't add Google Fonts links.
 - `public/videos.html` — Videos. Static page; `js/videos.js` builds the player, featured cards and follow rows; the TikTok section is TikTok's profile widget (an iframe of tiktok.com/embed/@tablemcw) from its `SETTINGS` block (no Sheet).
+- `public/about.html` — About. Static page, no JS beyond the signup form.
 - `public/404.html` is served for unknown paths (`not_found_handling: 404-page`).
 
 ## Common jobs
@@ -46,5 +47,5 @@ Context for Claude (or any developer) picking up work on tablemcw.com. Owner: Lu
 - Dark Forest sell sheet needs a clean version (still says "Play online!", has a personal Gmail and typos).
 - Acres how-to-play video (the button links to youtube.com/@TableMCW until it exists).
 - Videos page (`public/videos.html` + `js/videos.js`, Dec 13): built, ported from the old Wix embed. The player shows the channel's newest uploads on its own; featured videos, (the TikTok section is TikTok's own profile widget and updates itself) and follow links are edited in `SETTINGS` at the top of `js/videos.js`. Every nav's Videos link points to `/videos`.
-- Not built yet: About page.
+- About page (`public/about.html`, Dec 13): built from the old Wix About text. Hero + story, the game pages' At a glance table (with Lucas as the game), Film & TV credits as a text list linking to IMDb (no studio posters), closing faith line, signup band. Every nav's About link points to `/about`. The Bishop Arts store photo (HRG.jpg on the old Wix page) is not on it yet: add it to `public/assets/brand/` when Lucas sends the original.
 - Prototype Academy page (`public/prototype-academy.html`, Dec 13): built. Its two forms (`academy` help request, `toolkit` signup that reveals `/downloads/prototype-academy-toolkit.pdf`) go through `forms.js` like the others. Update the template table and step links as videos and templates go live. (BoardGameGeek link: done, `bgg_link` column.)
