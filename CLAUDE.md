@@ -8,6 +8,7 @@ Context for Claude (or any developer) picking up work on tablemcw.com. Owner: Lu
 3. **Prototypes are never publicly playable.** Publishers see the sell sheet and request a demo (that's how Lucas collects publisher emails). Sell sheets are public, no contact info needed.
 4. **Nothing depends on Allplay.** Lucas works at Allplay; no TableMCW file, account or repo may live in an Allplay account. Use lucas@tablemcw.com (Google) and GitHub `Lucasmcw`.
 5. Follow the project's anti-"AI aesthetic" design directive: no purple/blue gradients, glass cards, emoji, generic icon sets, centered-everything hero sections.
+6. **No pill shapes around text** (rounded badges, tags, chips, counters). Lucas reads them as AI slop. If a label is needed, set it as text (weight, case, color); if it repeats something nearby, drop it.
 
 ## Where things live
 | What | Where |
@@ -17,7 +18,7 @@ Context for Claude (or any developer) picking up work on tablemcw.com. Owner: Lu
 | Live (temporary) | https://tablemcw.lucasmcwhir.workers.dev — tablemcw.com still points at Wix until the domain is moved |
 | Game text | Google Sheet "TableMCW Games" (id `17zSuYSJf-rwBrDWGg5ukdhcAfzYOR7LEsPflgT1bUPo`, tab `Games`), Drive of lucas@tablemcw.com. Published CSV link is in `public/js/config.js` |
 | Game working files | Drive folder "TableMCW Website/Games/<game-id>/" (private). Site pictures are copied into `public/assets/games/<game-id>/` |
-| Settings | `public/js/config.js` (Sheet link, form endpoint, contact email, stage columns) |
+| Settings | `public/js/config.js` (Sheet link, form endpoint, contact email, stage columns, `HIDE_STATUS`) |
 | Handbook for Lucas | `README.md` (plain English) |
 | Design mockups | claude.ai artifacts: home page canvas `ba9d1feb-9dec-40bd-9bba-cf5ec8f2b730`, game page template `f094e8a5-3225-4cde-ad02-b81acb54ace9`, brand kit `b4991bfc-7947-45f6-a869-5ea25e932edb`, logo animation `f3b92bd4-198b-41d1-880d-b7a6dc51af06` |
 
@@ -25,7 +26,7 @@ Context for Claude (or any developer) picking up work on tablemcw.com. Owner: Lu
 - `public/index.html` — home. Hand-built sections; only the game board (`#board`) and the publisher form's game list come from the Sheet (`js/home.js`).
 - `public/game.html` — one template for every game. `/games/<id>` is rewritten to it by `public/_redirects` (`/games/* /game 200`); `js/game.js` fills it from the Sheet row with that id. Empty cells hide their section.
 - `game.js` sets `<body data-game="<id>">`, so one game can get its own look in `site.css` without touching the others. Acres uses it: log buttons (`assets/acres/log.webp`, 9-slice border-image), Alfa Slab title, the ink truck parked above its stage, and three of Dylan's action icons under "About the game".
-- `js/games.js` loads the Sheet CSV, falls back to `public/data/games.csv`, and has helpers (`gameHelpers.el`, `.chips`, `.safeUrl`, `.pageUrl`, `.stageColor`). Always build DOM with `textContent`, never `innerHTML` with Sheet data.
+- `js/games.js` loads the Sheet CSV, falls back to `public/data/games.csv`, and has helpers (`gameHelpers.el`, `.chips` (players/time/ages list), `.safeUrl`, `.pageUrl`, `.stageColor`). Always build DOM with `textContent`, never `innerHTML` with Sheet data.
 - `js/forms.js` handles every `<form data-form="…">`: POSTs to `FORM_ENDPOINT` if set, else opens a mailto to `CONTACT_EMAIL`. Include the hidden `_gotcha` honeypot.
 - Fonts are self-hosted in `public/assets/fonts` (Archivo variable, Alfa Slab One). Don't add Google Fonts links.
 - `public/404.html` is served for unknown paths (`not_found_handling: 404-page`).

@@ -6,17 +6,17 @@ Everything below exists in `public/css/site.css`. Reuse these before writing new
 | Token | Hex | Use |
 |---|---|---|
 | `--green` | #1E3A2F | Brand green: header, footer, featured section, publisher form on game pages |
-| `--gold` | #F2B33D | Primary buttons, badges, selected tabs, "Prototype Academy" link |
+| `--gold` | #F2B33D | Primary buttons, selected tabs, "Prototype Academy" link |
 | `--cream` | #F4F2EA | Page background, text on dark |
 | `--ink` | #1B1F1C | Body text, dark sections (`.form-dark`), secondary buttons |
 | `--muted` | #4A544E | Secondary text, table labels |
 | Stage colors | Prototype #5E6660 · Playtesting #2E7466 · Pitching #A35F14 · Published #1E3A2F | Board columns and the stage bar (set in `js/config.js`) |
-| Lanes / tints | #EAE7DB lanes, #E9ECE4 chips, #E2DFD2 inactive steps, #F7F6F0 card footers | |
+| Lanes / tints | #EAE7DB lanes, #E2DFD2 inactive steps, #F7F6F0 card footers | |
 
 ## Type
 - **Archivo** (variable: weight 100–900, width 62–125%) for everything. Headings use heavy weight + extended width: e.g. `font-weight:850; font-stretch:125%`.
 - **Alfa Slab One** (`var(--slab)`) only for the Acres section, to match the game's box.
-- Scale: hero h1 72px (52px on phones) · section h2 `.big` 48px (38px phones) · form/section h2 36–40px · body 17px/1.55 · small 14–15px · badges 12–13px.
+- Scale: hero h1 72px (52px on phones) · section h2 `.big` 48px (38px phones) · form/section h2 36–40px · body 17px/1.55 · small 14–15px · status labels 12px uppercase.
 - Line length: `max-width: 34–38em` on paragraphs.
 
 ## Layout
@@ -31,8 +31,8 @@ Everything below exists in `public/css/site.css`. Reuse these before writing new
 | `.nav`, `.nav-logo`, `.nav-links`, `.pa` | Top navigation (copy from any page) |
 | `.btn` + `.btn-gold` / `.btn-line` (outline on dark) / `.btn-ink` | Buttons, min 48px tall, square corners |
 | `.wood-btn` | Acres-only wooden board button (Dylan's art) |
-| `.badge` | Gold pill for status ("Pitching to publishers") |
-| `.chips` > `.chip` | Small facts (players, time, ages) |
+| `.status` | Home card status line: 12px uppercase text in the stage's color. Only when it adds something the column doesn't say |
+| `.facts-line` | Players · time · ages as one line of text (home cards only; game pages use the At a glance table) |
 | `.shelf-board` > `.shelf-col` > `.stage` + `.lane` > `.gcard` | The game board and its cards (built by `js/home.js`) |
 | `.toggle` | Two-button switch ("I'm here to play" / "I'm a publisher"), uses `aria-pressed` |
 | `.season-tabs` / `.season-tab` | Vertical tab list (Acres seasons), uses `aria-selected` |

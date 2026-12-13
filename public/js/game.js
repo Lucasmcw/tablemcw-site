@@ -26,12 +26,8 @@
     var pitching = g.stage === 'Pitching';
     var published = g.stage === 'Published';
 
-    $('g-badge').textContent = pitching
-      ? [g.stage, g.status_publisher].filter(Boolean).join(' · ')
-      : (g.status_play || g.stage);
     $('g-name').textContent = g.name;
     $('g-tagline').textContent = g.tagline || '';
-    h.chips(g).forEach(function (t) { $('g-chips').appendChild(h.el('span', 'chip', t)); });
 
     var actions = $('g-actions');
     var buy = h.safeUrl(g.buy_link);
@@ -121,7 +117,10 @@
     row('Components', g.components);
     row('Mechanisms', g.mechanisms);
     row('Prototype', g.prototype);
-    row('Stage', [g.stage, pitching ? g.status_publisher : g.status_play].filter(Boolean).join(' · '));
+    var st = pitching ? g.status_publisher : g.status_play;
+    var hide = (cfg.HIDE_STATUS || []).map(function (t) { return t.toLowerCase(); });
+    if (st && hide.indexOf(st.trim().toLowerCase()) > -1) st = '';
+    row('Stage', [g.stage, st].filter(Boolean).join(' · '));
 
     var photos = (g.photos || '').split(/[\r\n,]+/).map(h.safeUrl).filter(Boolean);
     if (photos.length) {

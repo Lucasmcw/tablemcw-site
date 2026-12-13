@@ -71,15 +71,21 @@
       art.appendChild(im); a.appendChild(art);
     }
     var b = h.el('div', 'gbody');
-    var badge = view === 'pub' ? (g.status_publisher || g.status_play) : g.status_play;
-    if (badge) b.appendChild(h.el('span', 'badge', badge));
+    var status = view === 'pub' ? (g.status_publisher || g.status_play) : g.status_play;
+    var hide = (cfg.HIDE_STATUS || []).map(function (t) { return t.toLowerCase(); });
+    if (status && hide.indexOf(status.trim().toLowerCase()) > -1) status = '';
+    if (status) {
+      var s = h.el('span', 'status', status);
+      s.style.color = h.stageColor(g.stage);
+      b.appendChild(s);
+    }
     b.appendChild(h.el('b', 'gname', g.name));
     if (g.tagline) b.appendChild(h.el('span', 'tagline', g.tagline));
-    var chips = h.chips(g);
-    if (chips.length) {
-      var c = h.el('div', 'chips');
-      chips.forEach(function (t) { c.appendChild(h.el('span', 'chip', t)); });
-      b.appendChild(c);
+    var facts = h.chips(g);
+    if (facts.length) {
+      var f = h.el('p', 'facts-line');
+      facts.forEach(function (t) { f.appendChild(h.el('span', null, t)); });
+      b.appendChild(f);
     }
     a.appendChild(b);
     a.appendChild(h.el('div', 'foot', footLabel(g) + ' →'));
@@ -101,7 +107,6 @@
       var st = h.el('h3', 'stage');
       st.style.background = col.color;
       st.appendChild(h.el('span', null, col.name));
-      st.appendChild(h.el('span', 'count', String(col.games.length)));
       sec.appendChild(st);
       var lane = h.el('div', 'lane');
       if (!col.games.length) lane.appendChild(h.el('div', 'lane-empty', 'Nothing here right now'));

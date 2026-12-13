@@ -36,8 +36,8 @@ The game board on the home page and every game page are built from the Games She
 | `tagline` | One sentence about the game |
 | `players`, `time`, `ages` | e.g. `2–4`, `20 min`, `10+` |
 | `card_image` | Picture for the card, e.g. `/assets/games/dark-forest/card.jpg` (or a full https link) |
-| `status_play` | Gold badge for players, e.g. `In the workshop`, `Preorders open` |
-| `status_publisher` | Gold badge for publishers, e.g. `Available to sign`, `Self-published` |
+| `status_play` | Short status line on the home card for players, e.g. `Preorders open`. Anything that only repeats the card's column (`In the workshop`, `In playtesting`, `Pitching to publishers`) is skipped; that list is `HIDE_STATUS` in `js/config.js` |
+| `status_publisher` | The same line for publishers, e.g. `Available to sign`, `Self-published` |
 | `button_play` | Card button text for players, e.g. `Preorder Acres`. Empty = "View the game" |
 | `buy_link` | Where to buy it (shows a buy button on the game page) |
 | `pitch` | A paragraph about the game, shown on its page |
@@ -73,7 +73,7 @@ Every few months, download the Sheet as CSV and replace `public/data/games.csv` 
 
 ## Everyday jobs
 
-**Move a game to a new stage:** change its `stage` cell (and the badge text if it should change).
+**Move a game to a new stage:** change its `stage` cell (and the status text if it should change).
 
 **Add a game:** add a row in the Sheet. For pictures, put them in a new folder `public/assets/games/<id>/` and type the paths in `card_image` / `sell_sheet`.
 

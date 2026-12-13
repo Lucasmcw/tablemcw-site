@@ -18,6 +18,10 @@ window.TABLEMCW = {
 
   CONTACT_EMAIL: 'contact@tablelm.com',
 
+  // Status text that only repeats the board column a game sits in.
+  // A status in this list is not shown on the home cards.
+  HIDE_STATUS: ['In the workshop', 'In playtesting', 'Pitching to publishers'],
+
   // The columns on the game board, left to right, and their colors.
   // A game's "stage" in the Sheet must match one of these names.
   STAGES: [
