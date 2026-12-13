@@ -44,6 +44,9 @@ The game board on the home page and every game page are built from the Games She
 | `sell_sheet` | The sell sheet picture, e.g. `/assets/games/dark-forest/sell-sheet.jpg` |
 | `how_to_play` | One step per line, written `Title | text`. A step titled `Win` gets a star. |
 | `components`, `mechanisms`, `prototype` | Rows in the "At a glance" table |
+| `photos` | Photo gallery on the game page: one picture path per line, e.g. `/assets/games/acres/photo-1.jpg` |
+| `rules_link` | Link to the rules (adds a "Read the rules" button) |
+| `video_link` | Link to a how-to-play video (adds a "Watch how to play" button) |
 
 Empty cells are fine: that part of the page simply doesn't appear.
 
@@ -57,6 +60,15 @@ Empty cells are fine: that part of the page simply doesn't appear.
 6. Optional guardrails: select the `stage` column → **Data → Data validation → Dropdown** with the four stage names; do the same for `show` with `yes` / `no`. Then **Data → Protect sheets and ranges** → protect row 1.
 
 Every few months, download the Sheet as CSV and replace `public/data/games.csv` with it so the backup stays current.
+
+## Your Drive (lucas@tablemcw.com)
+
+`TableMCW Website/` in Drive holds everything about the games:
+
+- **TableMCW Games** — the Sheet the site reads (all the words).
+- **Games/<game-id>/** — one private folder per game for working files: card art, sell sheet, photos, rules, notes. Nothing in these folders is public.
+
+**Pictures on the site** come from `public/assets/games/<game-id>/` in GitHub, not from Drive, so your Drive stays private. When you've added new pictures to a game's Drive folder, copy them into that game's folder on GitHub (github.com → the folder → **Add file → Upload files**) and type their paths into the Sheet, or ask Claude to "publish the new pictures for <game>".
 
 ## Everyday jobs
 

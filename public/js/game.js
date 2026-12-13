@@ -42,6 +42,18 @@
       d.href = '#request';
       actions.appendChild(d);
     }
+    var rules = h.safeUrl(g.rules_link);
+    if (rules) {
+      var ru = h.el('a', 'btn btn-line', 'Read the rules');
+      ru.href = rules; ru.target = '_blank'; ru.rel = 'noopener';
+      actions.appendChild(ru);
+    }
+    var video = h.safeUrl(g.video_link);
+    if (video) {
+      var vi = h.el('a', 'btn btn-line', 'Watch how to play');
+      vi.href = video; vi.target = '_blank'; vi.rel = 'noopener';
+      actions.appendChild(vi);
+    }
     if (sheet) {
       var s = h.el('a', 'btn btn-line', 'Open the sell sheet');
       s.href = sheet; s.target = '_blank'; s.rel = 'noopener';
@@ -89,6 +101,16 @@
     row('Mechanisms', g.mechanisms);
     row('Prototype', g.prototype);
     row('Stage', [g.stage, pitching ? g.status_publisher : g.status_play].filter(Boolean).join(' · '));
+
+    var photos = (g.photos || '').split(/[\r\n,]+/).map(h.safeUrl).filter(Boolean);
+    if (photos.length) {
+      $('g-gallery-wrap').hidden = false;
+      photos.forEach(function (src) {
+        var a = h.el('a'); a.href = src; a.target = '_blank'; a.rel = 'noopener';
+        var im = h.el('img'); im.src = src; im.alt = g.name; im.loading = 'lazy';
+        a.appendChild(im); $('g-gallery').appendChild(a);
+      });
+    }
 
     if (!published) {
       $('request').hidden = false;

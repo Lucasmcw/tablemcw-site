@@ -1,13 +1,13 @@
-id,name,stage,order,show,tagline,players,time,ages,card_image,status_play,status_publisher,button_play,buy_link,pitch,sell_sheet,how_to_play,components,mechanisms,prototype
-molehill,Molehill,Prototype,1,yes,Moles bid underground in a game of holding out the longest.,3–6,,,,In the workshop,,,,,,,,,
-nicked-em,Nicked ’Em,Prototype,2,yes,A noir heist card game of blind lures and stolen points.,,,,,In the workshop,,,,,,,,,
-vacancy,Vacancy,Prototype,3,yes,Hermit crabs line up for new shells.,,,,,In the workshop,,,,,,,,,
-museum-after-midnight,Museum After Midnight,Playtesting,1,yes,"Exhibits come alive, grab treasures and BOO your rivals, then race home before dawn.",2–7,,,,In playtesting,,,,,,,,,
-push-luck-sudoku,Push Luck Sudoku,Playtesting,2,yes,A solo push-your-luck number puzzle.,1,,,,In playtesting,,,,,,,,,
-lo-shu,Lo Shu: Lion City,Pitching,1,yes,Bid for development sites and plan a nine-block district of Lion City.,2–5,20 min,,,Pitching to publishers,Available to sign,,,,,,,,
+id,name,stage,order,show,tagline,players,time,ages,card_image,status_play,status_publisher,button_play,buy_link,pitch,sell_sheet,how_to_play,components,mechanisms,prototype,photos,rules_link,video_link
+molehill,Molehill,Prototype,1,yes,Moles bid underground in a game of holding out the longest.,3–6,,,,In the workshop,,,,,,,,,,,,
+nicked-em,Nicked ’Em,Prototype,2,yes,A noir heist card game of blind lures and stolen points.,,,,,In the workshop,,,,,,,,,,,,
+vacancy,Vacancy,Prototype,3,yes,Hermit crabs line up for new shells.,,,,,In the workshop,,,,,,,,,,,,
+museum-after-midnight,Museum After Midnight,Playtesting,1,yes,"Exhibits come alive, grab treasures and BOO your rivals, then race home before dawn.",2–7,,,,In playtesting,,,,,,,,,,,,
+push-luck-sudoku,Push Luck Sudoku,Playtesting,2,yes,A solo push-your-luck number puzzle.,1,,,,In playtesting,,,,,,,,,,,,
+lo-shu,Lo Shu: Lion City,Pitching,1,yes,Bid for development sites and plan a nine-block district of Lion City.,2–5,20 min,,,Pitching to publishers,Available to sign,,,,,,,,,,,
 dark-forest,Dark Forest,Pitching,2,yes,"Pilot ships across a modular hex galaxy, dodging black holes and rival sight lines.",2–4,10–20 min,10+,/assets/games/dark-forest/card.jpg,Pitching to publishers,Available to sign,,,,/assets/games/dark-forest/sell-sheet.jpg,"Build the galaxy | Attach eight small tiles around the main board. The map changes every game.
 Move by the stars | A ship moves as many spaces as the stars it starts on. The space it leaves can't be landed on again.
 Stay out of sight | You can never land in a rival's straight line of sight. Black holes block sight and can't be crossed.
-Win | Claim five objective tokens, or be the last ship with a legal move.","9 cardboard tiles, 2–4 player pieces, 9 objective tokens, 4 black hole markers, 25 black tokens","Modular board, movement, line of sight, player elimination","Printed through The Game Crafter, plus a digital version with bots for demos"
-acres,Acres,Published,1,yes,Tree farming in the yellow pine forests of Arkansas.,2–4,60 min,12+,/assets/games/acres/card.jpg,Preorders open,Self-published,Preorder Acres,https://allplay.com/board-games/acres,"Plant saplings, thin acres, build fences, and truck timber to the mill before your cousins. Whoever has earned the most after two years proves they deserve the farm.",,,,,
-wondrous,Wondrous,Published,2,yes,A two-player card duel: the underdog Mage defends the spirit realm.,2,,,/assets/games/wondrous/card.jpg,Print-and-play,Self-published,Download or buy,,,,,,,
+Win | Claim five objective tokens, or be the last ship with a legal move.","9 cardboard tiles, 2–4 player pieces, 9 objective tokens, 4 black hole markers, 25 black tokens","Modular board, movement, line of sight, player elimination","Printed through The Game Crafter, plus a digital version with bots for demos",,,
+acres,Acres,Published,1,yes,Tree farming in the yellow pine forests of Arkansas.,2–4,60 min,12+,/assets/games/acres/card.jpg,Preorders open,Self-published,Preorder Acres,https://allplay.com/board-games/acres,"Plant saplings, thin acres, build fences, and truck timber to the mill before your cousins. Whoever has earned the most after two years proves they deserve the farm.",,,,,,,,
+wondrous,Wondrous,Published,2,yes,A two-player card duel: the underdog Mage defends the spirit realm.,2,,,/assets/games/wondrous/card.jpg,Print-and-play,Self-published,Download or buy,,,,,,,,,,
