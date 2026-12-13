@@ -350,20 +350,31 @@ h1, h2, h3 { margin: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .v-thumb img { transition: none; } }
 
-/* About page (/about). Reads like a game page with Lucas as the game: title, story, the same At a glance table, then credits. */
-.ab-hero { padding-top: 64px; padding-bottom: 72px; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 40px 64px; align-items: end; }
-.ab-hero-text { display: flex; flex-direction: column; gap: 20px; padding-bottom: 8px; }
-.ab-kicker { margin: 0; font-size: 13px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #A35F14; }
-.ab-hero h1 { font-size: 72px; line-height: .98; font-weight: 900; font-stretch: 125%; letter-spacing: -.01em; text-wrap: balance; }
-.ab-lede { margin: 0; max-width: 30em; font-size: 20px; line-height: 1.5; }
+/* About page (/about). Opens on one dark profile screen (Lucas's pick, after a classic "Hello, I am" profile template): cut-out photo of Lucas and Katie in overlapping circles, bio, fact list, buttons. */
+.ab-profile { background: var(--ink); color: var(--cream); overflow: hidden; }
+.ab-profile-row { padding-top: 72px; padding-bottom: 88px; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 48px 72px; align-items: center; }
+.ab-portrait { position: relative; width: 100%; max-width: 500px; aspect-ratio: 1 / 1.08; justify-self: center; }
+.ab-disc { position: absolute; border-radius: 50%; }
+.ab-disc-gold { width: 62%; aspect-ratio: 1; left: 0; top: 6%; background: var(--gold); }
+.ab-disc-green { width: 76%; aspect-ratio: 1; left: 18%; bottom: 0; background: var(--green); }
+/* Same footprint as the green disc, open at the top so the head can rise above it; the bottom is a half circle that trims the shoulders. */
+.ab-cut { position: absolute; left: 18%; width: 76%; top: 0; bottom: 0; overflow: hidden; border-radius: 0 0 999px 999px; }
+.ab-dot { position: absolute; border-radius: 50%; background: var(--gold); }
+.ab-dot-1 { width: 26px; height: 26px; right: 16%; top: 2%; }
+.ab-dot-2 { width: 18px; height: 18px; left: 6%; bottom: 14%; background: var(--cream); }
+.ab-dot-3 { width: 12px; height: 12px; right: 4%; bottom: 6%; }
+.ab-portrait img { position: absolute; left: 0; bottom: 0; width: 100%; height: auto; display: block; }
+.ab-profile-text { display: flex; flex-direction: column; gap: 24px; }
+.ab-profile h1 { font-size: 56px; line-height: 1; font-weight: 900; font-stretch: 125%; letter-spacing: -.01em; text-wrap: balance; }
+.ab-profile-text > p { margin: 0; max-width: 36em; font-size: 18px; line-height: 1.6; opacity: .92; }
+.ab-facts { margin: 0; display: grid; gap: 0; max-width: 36em; }
+.ab-facts div { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 16px; padding: 9px 0; border-top: 1px solid rgba(244, 242, 234, .14); }
+.ab-facts div:last-child { border-bottom: 1px solid rgba(244, 242, 234, .14); }
+.ab-facts dt { font-weight: 800; color: var(--gold); }
+.ab-facts dd { margin: 0; }
+.ab-facts a { color: inherit; }
+.ab-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 .ab-h2 { font-size: 40px; line-height: 1.06; font-weight: 850; font-stretch: 122%; }
-.ab-band { background: #EAE7DB; }
-.ab-story { padding-top: 80px; padding-bottom: 80px; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 24px 64px; }
-.ab-story-text { display: flex; flex-direction: column; gap: 18px; }
-.ab-story-text p { margin: 0; max-width: 36em; font-size: 18px; }
-.ab-glance { padding-top: 80px; padding-bottom: 80px; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 24px 64px; }
-.ab-glance .glance a { color: var(--green); font-weight: 700; }
-.ab-glance .glance tr:last-child th, .ab-glance .glance tr:last-child td { border-bottom: 1px solid #D9D6C8; }
 .ab-credits { padding-top: 80px; padding-bottom: 80px; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 24px 64px; }
 .ab-credits-head { display: flex; flex-direction: column; gap: 14px; }
 .ab-credits-head p { margin: 0; color: var(--muted); max-width: 24em; }
@@ -380,14 +391,16 @@ h1, h2, h3 { margin: 0; }
 .ab-close-ref span { display: block; margin-top: 6px; font-size: 13px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; opacity: .8; }
 
 @media (max-width: 900px) {
-  .ab-hero, .ab-story, .ab-glance, .ab-credits { grid-template-columns: minmax(0, 1fr); }
+  .ab-profile-row, .ab-credits { grid-template-columns: minmax(0, 1fr); }
+  .ab-portrait { max-width: 380px; }
   .ab-credit-list { grid-column: auto; grid-row: auto; }
-  .ab-photo { width: min(320px, 80%); }
 }
 @media (max-width: 560px) {
-  .ab-hero { padding-top: 40px; }
-  .ab-hero h1 { font-size: 48px; }
+  .ab-profile-row { padding-top: 40px; padding-bottom: 64px; }
+  .ab-profile h1 { font-size: 40px; }
+  .ab-facts div { grid-template-columns: 100px minmax(0, 1fr); }
   .ab-h2, .ab-close-line { font-size: 32px; }
   .ab-credit-title { font-size: 24px; }
-  .ab-story, .ab-glance, .ab-credits { padding-top: 56px; padding-bottom: 56px; }
+  .ab-credits { padding-top: 56px; padding-bottom: 56px; }
+  .ab-actions .btn { flex: 1 1 100%; }
 }
