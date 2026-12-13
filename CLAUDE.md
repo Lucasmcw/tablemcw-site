@@ -30,7 +30,7 @@ Context for Claude (or any developer) picking up work on tablemcw.com. Owner: Lu
 - `js/games.js` loads the Sheet CSV, falls back to `public/data/games.csv`, and has helpers (`gameHelpers.el`, `.chips` (players/time/ages list), `.safeUrl`, `.pageUrl`, `.stageColor`). Always build DOM with `textContent`, never `innerHTML` with Sheet data.
 - `js/forms.js` handles every `<form data-form="…">`: runs an invisible Turnstile check and POSTs to `/api/form` (`src/worker.js`), which saves to D1. New form names must be added to `FORMS` in `src/worker.js`. Include the hidden `_gotcha` honeypot. `data-download` shows a download link after success.
 - Fonts are self-hosted in `public/assets/fonts` (Archivo variable, Alfa Slab One). Don't add Google Fonts links.
-- `public/videos.html` — Videos. Static page; `js/videos.js` builds the player, featured cards, TikTok row and follow rows from its `SETTINGS` block (no Sheet).
+- `public/videos.html` — Videos. Static page; `js/videos.js` builds the player, featured cards and follow rows; the TikTok section is TikTok's profile widget (embed.js) from its `SETTINGS` block (no Sheet).
 - `public/404.html` is served for unknown paths (`not_found_handling: 404-page`).
 
 ## Common jobs
@@ -45,6 +45,6 @@ Context for Claude (or any developer) picking up work on tablemcw.com. Owner: Lu
 - Content gaps in the Sheet: Vacancy how-to-play; Push Luck Sudoku and Wondrous details; Wondrous buy link.
 - Dark Forest sell sheet needs a clean version (still says "Play online!", has a personal Gmail and typos).
 - Acres how-to-play video (the button links to youtube.com/@TableMCW until it exists).
-- Videos page (`public/videos.html` + `js/videos.js`, Dec 13): built, ported from the old Wix embed. The player shows the channel's newest uploads on its own; featured videos, the TikTok row (paste video IDs, newest first) and follow links are edited in `SETTINGS` at the top of `js/videos.js`. Every nav's Videos link points to `/videos`.
+- Videos page (`public/videos.html` + `js/videos.js`, Dec 13): built, ported from the old Wix embed. The player shows the channel's newest uploads on its own; featured videos, (the TikTok section is TikTok's own profile widget and updates itself) and follow links are edited in `SETTINGS` at the top of `js/videos.js`. Every nav's Videos link points to `/videos`.
 - Not built yet: About page.
 - Prototype Academy page (`public/prototype-academy.html`, Dec 13): built. Its two forms (`academy` help request, `toolkit` signup that reveals `/downloads/prototype-academy-toolkit.pdf`) go through `forms.js` like the others. Update the template table and step links as videos and templates go live. (BoardGameGeek link: done, `bgg_link` column.)
