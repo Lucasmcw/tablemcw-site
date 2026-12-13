@@ -4,7 +4,9 @@ This is the whole tablemcw.com site: plain HTML, CSS and JavaScript files. There
 
 ## What's where
 
-| File or folder | What it is |
+Everything visitors see is in the `public` folder. `wrangler.jsonc` holds Cloudflare's settings.
+
+| File or folder (inside `public/`) | What it is |
 |---|---|
 | `index.html` | Home page |
 | `game.html` | The page for every game. `/games/dark-forest` shows Dark Forest, `/games/acres` shows Acres, and so on. |
@@ -14,7 +16,7 @@ This is the whole tablemcw.com site: plain HTML, CSS and JavaScript files. There
 | `data/games.csv` | Backup copy of the games list, used when the Google Sheet can't be reached |
 | `assets/` | Pictures and fonts. Each game's pictures live in `assets/games/<game-id>/` |
 | `css/site.css` | All styling |
-| `_redirects`, `_headers` | Cloudflare Pages settings (game page addresses, caching) |
+| `_redirects`, `_headers` | Cloudflare settings for game page addresses and caching |
 
 ## The Games Sheet
 
@@ -48,48 +50,46 @@ Empty cells are fine: that part of the page simply doesn't appear.
 ### Setting up the Sheet (once)
 
 1. In your personal Google Drive: **New → Google Sheets**, name it "TableMCW Games".
-2. **File → Import → Upload** `data/games.csv` → "Replace current sheet".
+2. **File → Import → Upload** `public/data/games.csv` → "Replace current sheet".
 3. Rename the tab at the bottom to `Games`.
 4. **File → Share → Publish to web** → choose the `Games` tab and **Comma-separated values (.csv)** → **Publish** → copy the link.
-5. Paste that link into `js/config.js` as `SHEET_CSV_URL`, and save the change (see "Making a change" below).
+5. Paste that link into `public/js/config.js` as `SHEET_CSV_URL`, and save the change (see "Making a change" below).
 6. Optional guardrails: select the `stage` column → **Data → Data validation → Dropdown** with the four stage names; do the same for `show` with `yes` / `no`. Then **Data → Protect sheets and ranges** → protect row 1.
 
-Every few months, download the Sheet as CSV and replace `data/games.csv` with it so the backup stays current.
+Every few months, download the Sheet as CSV and replace `public/data/games.csv` with it so the backup stays current.
 
 ## Everyday jobs
 
 **Move a game to a new stage:** change its `stage` cell (and the badge text if it should change).
 
-**Add a game:** add a row in the Sheet. For pictures, put them in a new folder `assets/games/<id>/` and type the paths in `card_image` / `sell_sheet`.
+**Add a game:** add a row in the Sheet. For pictures, put them in a new folder `public/assets/games/<id>/` and type the paths in `card_image` / `sell_sheet`.
 
 **Hide a game:** set `show` to `no`.
 
-**Swap the featured game:** the Acres section on the home page is designed by hand, so a new featured game means editing that section of `index.html` (or asking a freelancer to).
+**Swap the featured game:** the Acres section on the home page is designed by hand, so a new featured game means editing that section of `public/index.html` (or asking a freelancer to).
 
-**Change the play time etc. for Acres in the featured section:** edit the numbers in `index.html` near "players / minutes / ages".
+**Change the play time etc. for Acres in the featured section:** edit the numbers in `public/index.html` near "players / minutes / ages".
 
 ## Forms
 
-The publisher demo forms and the "stay up to date" sign-ups send their answers to the address in `FORM_ENDPOINT` in `js/config.js`. Any form service that accepts a normal form post works; Formspree (formspree.io) has a free plan and its own dashboard and email notifications:
+The publisher demo forms and the "stay up to date" sign-ups send their answers to the address in `FORM_ENDPOINT` in `public/js/config.js`. Any form service that accepts a normal form post works; Formspree (formspree.io) has a free plan and its own dashboard and email notifications:
 
 1. Make a free Formspree account with contact@tablelm.com and create a form.
 2. Copy its endpoint (looks like `https://formspree.io/f/abcdwxyz`) into `FORM_ENDPOINT`.
 
 Until `FORM_ENDPOINT` is filled in, the forms open the visitor's email app with a message to contact@tablelm.com, so nothing is lost.
 
-## Hosting (Cloudflare Pages + GitHub)
+## Hosting (Cloudflare + GitHub)
 
-The site lives in a GitHub repository. Cloudflare Pages watches it and republishes the site every time the files change.
+The site lives in the GitHub repository `Lucasmcw/tablemcw-site`. Cloudflare (Workers & Pages → `tablemcw`) watches the `main` branch and republishes the site about a minute after every change. Cloudflare's deploy command is `npx wrangler deploy`, which reads `wrangler.jsonc`.
 
-**First time only:**
+**Making a change:** on github.com, open the file, click the pencil icon, edit, then **Commit changes**.
 
-1. Cloudflare dashboard → **Workers & Pages → Create → Pages → Connect to Git** → pick the GitHub repository.
-2. Build settings: **Framework preset: None**, **Build command: leave empty**, **Build output directory: `/`**. Save and deploy.
-3. **Custom domains → Set up a domain →** `tablemcw.com` (and `www.tablemcw.com`). If the domain is still registered through Wix, Cloudflare will show the DNS records to add there, or you can move the domain to Cloudflare.
+**See it live before the domain moves:** https://tablemcw.lucasmcwhir.workers.dev
 
-**Making a change:** edit a file on github.com (pencil icon) → **Commit changes**. Cloudflare republishes within about a minute.
+**Connect tablemcw.com:** Cloudflare → Workers & Pages → `tablemcw` → **Settings → Domains & Routes → Add → Custom domain** → `tablemcw.com`, then again for `www.tablemcw.com`. The domain has to use Cloudflare for its DNS first: **Add a domain** in the Cloudflare dashboard, then change the nameservers where the domain is registered (Wix, if it was bought there) to the two Cloudflare shows you.
 
-**Undo a bad change:** Cloudflare → your Pages project → **Deployments** → pick an earlier one → **Rollback**.
+**Undo a bad change:** Cloudflare → `tablemcw` → **Deployments** → pick an earlier version → **Rollback**. Or revert the commit on GitHub.
 
 ## Credits
 
