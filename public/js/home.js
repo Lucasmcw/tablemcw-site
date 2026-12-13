@@ -1,7 +1,6 @@
-/* Home page: seasons, the play/publisher switch, and the game board. */
+/* Home page: seasons and the game board. */
 (function () {
   var h = window.gameHelpers, cfg = window.TABLEMCW || {};
-  var view = 'play';
   var games = null;
 
   /* Seasons */
@@ -32,32 +31,9 @@
   });
   tabs.forEach(function (t) { var i = new Image(); i.src = t.getAttribute('data-src'); });
 
-  /* Play / publisher switch */
-  var featured = document.getElementById('featured-action');
-  function setView(v) {
-    view = v;
-    document.querySelectorAll('.toggle button').forEach(function (b) {
-      b.setAttribute('aria-pressed', b.getAttribute('data-view') === v ? 'true' : 'false');
-    });
-    if (featured) {
-      featured.textContent = featured.getAttribute('data-' + v + '-text');
-      var href = featured.getAttribute('data-' + v + '-href');
-      featured.href = href;
-      if (/^https?:/.test(href)) { featured.target = '_blank'; } else { featured.removeAttribute('target'); }
-    }
-    if (games) renderBoard();
-  }
-  document.querySelectorAll('.toggle button').forEach(function (b) {
-    b.addEventListener('click', function () { setView(b.getAttribute('data-view')); });
-  });
-
   /* Board */
   var board = document.getElementById('board');
   function footLabel(g) {
-    if (view === 'pub') {
-      if (g.stage === 'Pitching') return g.sell_sheet ? 'View the sell sheet' : 'Request a demo';
-      return 'View the game';
-    }
     return g.button_play || 'View the game';
   }
   function card(g) {
@@ -71,7 +47,7 @@
       art.appendChild(im); a.appendChild(art);
     }
     var b = h.el('div', 'gbody');
-    var status = view === 'pub' ? (g.status_publisher || g.status_play) : g.status_play;
+    var status = g.status_play;
     var hide = (cfg.HIDE_STATUS || []).map(function (t) { return t.toLowerCase(); });
     if (status && hide.indexOf(status.trim().toLowerCase()) > -1) status = '';
     if (status) {

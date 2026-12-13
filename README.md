@@ -37,7 +37,7 @@ The game board on the home page and every game page are built from the Games She
 | `players`, `time`, `ages` | e.g. `2–4`, `20 min`, `10+` |
 | `card_image` | Picture for the card, e.g. `/assets/games/dark-forest/card.jpg` (or a full https link) |
 | `status_play` | Short status line on the home card for players, e.g. `Preorders open`. Anything that only repeats the card's column (`In the workshop`, `In playtesting`, `Pitching to publishers`) is skipped; that list is `HIDE_STATUS` in `js/config.js` |
-| `status_publisher` | The same line for publishers, e.g. `Available to sign`, `Self-published` |
+| `status_publisher` | Status line shown on the game page for games in the Pitching stage, e.g. `Available to sign`, `Self-published` |
 | `button_play` | Card button text for players, e.g. `Preorder Acres`. Empty = "View the game" |
 | `buy_link` | Where to buy it (shows a buy button on the game page) |
 | `pitch` | A paragraph about the game, shown on its page |

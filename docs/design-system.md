@@ -34,7 +34,6 @@ Everything below exists in `public/css/site.css`. Reuse these before writing new
 | `.status` | Home card status line: 12px uppercase text in the stage's color. Only when it adds something the column doesn't say |
 | `.facts-line` | Players · time · ages as one line of text (home cards only; game pages use the At a glance table) |
 | `.shelf-board` > `.shelf-col` > `.stage` + `.lane` > `.gcard` | The game board and its cards (built by `js/home.js`) |
-| `.toggle` | Two-button switch ("I'm here to play" / "I'm a publisher"), uses `aria-pressed` |
 | `.season-tabs` / `.season-tab` | Vertical tab list (Acres seasons), uses `aria-selected` |
 | `.form-row`, `.form-intro`, `.fields`, `.field`, `.checks`, `.form-status`, `.hp` | Forms. Field inputs inherit text color, so they work on dark and light |
 | `.signup`, `.signup-row`, `.signup-input` | Gold "stay up to date" band |
