@@ -98,11 +98,11 @@ Every form on the site (publisher demo requests, game-page requests, "stay up to
 
 Each submission can also be emailed to you. This needs the domain on Cloudflare first.
 
-1. Cloudflare → **Email → Email Sending** → onboard `tablemcw.com`. Add the address you want copies sent to as a verified destination (free plan only sends to verified addresses, which is all this needs).
+1. Cloudflare → **Email → Email Sending** → onboard `tablemcw.com`. Add lucas@tablemcw.com (where copies go) as a verified destination (free plan only sends to verified addresses, which is all this needs).
 2. In `wrangler.jsonc` add:
    ```
    "send_email": [{ "name": "EMAIL" }],
-   "vars": { "NOTIFY_TO": "you@yourdomain.com", "NOTIFY_FROM": "forms@tablemcw.com" }
+   "vars": { "NOTIFY_TO": "lucas@tablemcw.com", "NOTIFY_FROM": "forms@tablemcw.com" }
    ```
 3. Push. Until then everything is still saved in D1; nothing is lost.
 
