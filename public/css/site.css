@@ -217,8 +217,10 @@ h1, h2, h3 { margin: 0; }
 .notfound { padding-top: 96px; padding-bottom: 120px; display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
 
 /* Prototype Academy */
-.acad-hero { padding-top: 96px; padding-bottom: 88px; display: flex; }
-.acad-hero-text { display: flex; flex-direction: column; gap: 28px; }
+.acad-hero { padding-top: 96px; padding-bottom: 88px; display: flex; justify-content: center; text-align: center; }
+.acad-hero-text { display: flex; flex-direction: column; align-items: center; gap: 28px; }
+.acad-hero .acad-actions { justify-content: center; }
+.acad-hero .acad-lede { text-wrap: balance; }
 .acad-title { font-size: 64px; line-height: 1.08; font-weight: 900; font-stretch: 125%; letter-spacing: -.005em; color: var(--green); margin: 8px 0 12px; }
 .acad-name { margin: 0; font-weight: 850; font-stretch: 125%; font-size: 17px; letter-spacing: .02em; color: var(--ink); }
 .acad-actions { align-items: center; gap: 12px 24px !important; }
