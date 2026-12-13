@@ -30,7 +30,7 @@ Context for Claude (or any developer) picking up work on tablemcw.com. Owner: Lu
 - `js/games.js` loads the Sheet CSV, falls back to `public/data/games.csv`, and has helpers (`gameHelpers.el`, `.chips` (players/time/ages list), `.safeUrl`, `.pageUrl`, `.stageColor`). Always build DOM with `textContent`, never `innerHTML` with Sheet data.
 - `js/forms.js` handles every `<form data-form="…">`: runs an invisible Turnstile check and POSTs to `/api/form` (`src/worker.js`), which saves to D1. New form names must be added to `FORMS` in `src/worker.js`. Include the hidden `_gotcha` honeypot. `data-download` shows a download link after success.
 - Fonts are self-hosted in `public/assets/fonts` (Archivo variable, Alfa Slab One). Don't add Google Fonts links.
-- `public/videos.html` — Videos. Static page; `js/videos.js` builds the player, featured cards and follow rows; the TikTok section is TikTok's profile widget (embed.js) from its `SETTINGS` block (no Sheet).
+- `public/videos.html` — Videos. Static page; `js/videos.js` builds the player, featured cards and follow rows; the TikTok section is TikTok's profile widget (an iframe of tiktok.com/embed/@tablemcw) from its `SETTINGS` block (no Sheet).
 - `public/404.html` is served for unknown paths (`not_found_handling: 404-page`).
 
 ## Common jobs
