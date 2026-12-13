@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+<meta name="theme-color" content="#1E3A2F">
+<title>Game — TableMCW</title>
+<meta name="description" content="A board game by Lucas McWhirter.">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+<nav class="nav wrap" aria-label="Main">
+<a href="/" class="nav-logo" aria-label="TableMCW home"><img src="/assets/brand/logo-tag.svg" alt="TableMCW" width="170" height="23"></a>
+<div class="nav-links">
+<a href="/#shelf">Games</a><a href="/#publishers">Publishers</a><a href="https://www.youtube.com/@TableMCW" target="_blank" rel="noopener">Videos</a><a href="/#about">About</a><a href="/prototype-academy" class="pa">Prototype Academy</a>
+</div></nav>
+</header>
+
+<main id="main">
+<div id="game-loading" class="wrap notfound" aria-busy="true"><div class="skeleton" style="width:100%;max-width:640px"></div></div>
+
+<div id="game" hidden>
+<section class="g-hero">
+<div class="wrap g-hero-row">
+<div class="g-hero-text">
+<a href="/#shelf" class="g-back">← All games</a>
+<span class="badge" id="g-badge" style="font-size:13px;padding:3px 11px"></span>
+<h1 id="g-name"></h1>
+<p class="g-pitch" id="g-tagline"></p>
+<div class="chips" id="g-chips"></div>
+<div class="g-actions" id="g-actions"></div>
+</div>
+<figure class="g-figure" id="g-figure" hidden>
+<a id="g-figure-link" target="_blank" rel="noopener"><img id="g-figure-img" alt=""></a>
+<figcaption id="g-figure-cap"></figcaption>
+</figure>
+</div>
+</section>
+
+<section class="wrap" aria-label="Where this game is">
+<div class="g-steps" id="g-steps"></div>
+</section>
+
+<section class="wrap g-detail" id="g-detail">
+<div id="g-how-wrap" hidden>
+<h2>How it plays</h2>
+<ol class="how" id="g-how"></ol>
+</div>
+<div id="g-about-wrap" hidden>
+<h2>About the game</h2>
+<p id="g-about" style="margin:0;max-width:34em"></p>
+</div>
+<div>
+<h2>At a glance</h2>
+<table class="glance"><tbody id="g-glance"></tbody></table>
+</div>
+</section>
+
+<section class="g-form" id="request" hidden>
+<form class="wrap form-row" data-form="game-request" data-thanks="Thanks! I’ll email you soon.">
+<div class="form-intro">
+<h2 id="g-form-h">Publishers: see it played.</h2>
+<p id="g-form-p"></p>
+<p style="font-size:15px;color:#C9D3CC">Replies come from <span data-contact></span>.</p>
+</div>
+<div class="fields">
+<input type="hidden" name="game" id="g-form-game">
+<label class="field">Name<input type="text" name="name" autocomplete="name" required></label>
+<label class="field">Company<input type="text" name="company" autocomplete="organization"></label>
+<label class="field full">Work email<input type="email" name="email" autocomplete="email" required></label>
+<fieldset class="checks full">
+<legend>I'd like</legend>
+<label><input type="checkbox" name="wants" value="Online demo" checked>An online demo</label>
+<label><input type="checkbox" name="wants" value="Prototype copy">A prototype copy</label>
+</fieldset>
+<label class="field full">Anything else? (optional)<textarea name="note" rows="3"></textarea></label>
+<div class="hp" aria-hidden="true"><label>Leave this empty<input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
+<button type="submit" class="btn btn-gold" style="justify-self:start">Send request</button>
+<p class="form-status full" role="status"></p>
+</div>
+</form>
+</section>
+</div>
+
+<div id="game-missing" class="wrap notfound" hidden>
+<h1 class="big">That game isn't here.</h1>
+<p style="margin:0">It may have moved or been renamed.</p>
+<a href="/#shelf" class="btn btn-ink">See every game</a>
+</div>
+</main>
+
+<footer class="footer">
+<div class="wrap footer-row">
+<div class="footer-brand">
+<img src="/assets/brand/logo-tag.svg" alt="TableMCW" width="230" height="30">
+<p><b style="color:#F2B33D">Making your own game?</b> Prototype Academy shows how I build prototypes with Canva and The Game Crafter. Free.</p>
+<a href="/prototype-academy" style="font-weight:800;color:#F2B33D">Visit Prototype Academy</a>
+</div>
+<div class="footer-col"><b>Follow along</b><a href="https://www.youtube.com/@TableMCW" target="_blank" rel="noopener">YouTube @TableMCW</a><a href="https://www.tiktok.com/@tablemcw" target="_blank" rel="noopener">TikTok @tablemcw</a></div>
+<div class="footer-col"><b>Contact</b><a href="mailto:contact@tablelm.com">contact@tablelm.com</a></div>
+</div>
+<div class="wrap footer-small">© <span data-year>2026</span> TableMCW LLC</div>
+</footer>
+<script src="/js/config.js"></script>
+<script src="/js/games.js"></script>
+<script src="/js/forms.js"></script>
+<script src="/js/game.js"></script>
+</body>
+</html>

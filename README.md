@@ -1,0 +1,96 @@
+# TableMCW website — handbook
+
+This is the whole tablemcw.com site: plain HTML, CSS and JavaScript files. There is no build step, nothing to install, and nothing on the site calls an AI service. Any web freelancer can open these files and edit them.
+
+## What's where
+
+| File or folder | What it is |
+|---|---|
+| `index.html` | Home page |
+| `game.html` | The page for every game. `/games/dark-forest` shows Dark Forest, `/games/acres` shows Acres, and so on. |
+| `prototype-academy.html` | "Coming soon" page with a sign-up box |
+| `404.html` | Shown for any address that doesn't exist |
+| `js/config.js` | **Settings: the only code file you normally touch** (Sheet link, form service, contact email, board columns) |
+| `data/games.csv` | Backup copy of the games list, used when the Google Sheet can't be reached |
+| `assets/` | Pictures and fonts. Each game's pictures live in `assets/games/<game-id>/` |
+| `css/site.css` | All styling |
+| `_redirects`, `_headers` | Cloudflare Pages settings (game page addresses, caching) |
+
+## The Games Sheet
+
+The game board on the home page and every game page are built from the Games Sheet. The site reads it every time someone visits, so edits show up within a few minutes (Google caches published Sheets for up to about 5 minutes).
+
+**Keep the Sheet in your personal Google account (or a TableMCW one), never in your Allplay account or an Allplay shared drive.** If you ever leave Allplay, the site must keep working.
+
+### Columns (row 1 — never rename these)
+
+| Column | What to type |
+|---|---|
+| `id` | Short name used in the web address, lowercase with dashes: `dark-forest` → tablemcw.com/games/dark-forest. Don't change it once a game is live. |
+| `name` | The game's name |
+| `stage` | Exactly one of: `Prototype`, `Playtesting`, `Pitching`, `Published` |
+| `order` | 1, 2, 3… sets the order of cards within a stage |
+| `show` | `yes` to show the game, `no` to hide it |
+| `tagline` | One sentence about the game |
+| `players`, `time`, `ages` | e.g. `2–4`, `20 min`, `10+` |
+| `card_image` | Picture for the card, e.g. `/assets/games/dark-forest/card.jpg` (or a full https link) |
+| `status_play` | Gold badge for players, e.g. `In the workshop`, `Preorders open` |
+| `status_publisher` | Gold badge for publishers, e.g. `Available to sign`, `Self-published` |
+| `button_play` | Card button text for players, e.g. `Preorder Acres`. Empty = "View the game" |
+| `buy_link` | Where to buy it (shows a buy button on the game page) |
+| `pitch` | A paragraph about the game, shown on its page |
+| `sell_sheet` | The sell sheet picture, e.g. `/assets/games/dark-forest/sell-sheet.jpg` |
+| `how_to_play` | One step per line, written `Title | text`. A step titled `Win` gets a star. |
+| `components`, `mechanisms`, `prototype` | Rows in the "At a glance" table |
+
+Empty cells are fine: that part of the page simply doesn't appear.
+
+### Setting up the Sheet (once)
+
+1. In your personal Google Drive: **New → Google Sheets**, name it "TableMCW Games".
+2. **File → Import → Upload** `data/games.csv` → "Replace current sheet".
+3. Rename the tab at the bottom to `Games`.
+4. **File → Share → Publish to web** → choose the `Games` tab and **Comma-separated values (.csv)** → **Publish** → copy the link.
+5. Paste that link into `js/config.js` as `SHEET_CSV_URL`, and save the change (see "Making a change" below).
+6. Optional guardrails: select the `stage` column → **Data → Data validation → Dropdown** with the four stage names; do the same for `show` with `yes` / `no`. Then **Data → Protect sheets and ranges** → protect row 1.
+
+Every few months, download the Sheet as CSV and replace `data/games.csv` with it so the backup stays current.
+
+## Everyday jobs
+
+**Move a game to a new stage:** change its `stage` cell (and the badge text if it should change).
+
+**Add a game:** add a row in the Sheet. For pictures, put them in a new folder `assets/games/<id>/` and type the paths in `card_image` / `sell_sheet`.
+
+**Hide a game:** set `show` to `no`.
+
+**Swap the featured game:** the Acres section on the home page is designed by hand, so a new featured game means editing that section of `index.html` (or asking a freelancer to).
+
+**Change the play time etc. for Acres in the featured section:** edit the numbers in `index.html` near "players / minutes / ages".
+
+## Forms
+
+The publisher demo forms and the "stay up to date" sign-ups send their answers to the address in `FORM_ENDPOINT` in `js/config.js`. Any form service that accepts a normal form post works; Formspree (formspree.io) has a free plan and its own dashboard and email notifications:
+
+1. Make a free Formspree account with contact@tablelm.com and create a form.
+2. Copy its endpoint (looks like `https://formspree.io/f/abcdwxyz`) into `FORM_ENDPOINT`.
+
+Until `FORM_ENDPOINT` is filled in, the forms open the visitor's email app with a message to contact@tablelm.com, so nothing is lost.
+
+## Hosting (Cloudflare Pages + GitHub)
+
+The site lives in a GitHub repository. Cloudflare Pages watches it and republishes the site every time the files change.
+
+**First time only:**
+
+1. Cloudflare dashboard → **Workers & Pages → Create → Pages → Connect to Git** → pick the GitHub repository.
+2. Build settings: **Framework preset: None**, **Build command: leave empty**, **Build output directory: `/`**. Save and deploy.
+3. **Custom domains → Set up a domain →** `tablemcw.com` (and `www.tablemcw.com`). If the domain is still registered through Wix, Cloudflare will show the DNS records to add there, or you can move the domain to Cloudflare.
+
+**Making a change:** edit a file on github.com (pencil icon) → **Commit changes**. Cloudflare republishes within about a minute.
+
+**Undo a bad change:** Cloudflare → your Pages project → **Deployments** → pick an earlier one → **Rollback**.
+
+## Credits
+
+Fonts: Archivo and Alfa Slab One, both under the SIL Open Font License (see `assets/fonts/`). Acres art by Dylan Chase. Everything else © TableMCW LLC.

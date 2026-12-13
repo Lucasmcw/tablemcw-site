@@ -1,0 +1,116 @@
+/* Game page: fills /games/<id> from the games list. Nothing to edit here. */
+(function () {
+  var h = window.gameHelpers, cfg = window.TABLEMCW || {};
+  var $ = function (id) { return document.getElementById(id); };
+
+  var m = location.pathname.match(/\/games\/([^\/?#]+)/);
+  var id = m ? decodeURIComponent(m[1]).replace(/\.html$/, '') : new URLSearchParams(location.search).get('id');
+
+  function row(label, value) {
+    if (!value) return;
+    var tr = h.el('tr');
+    var th = h.el('th', null, label); th.scope = 'row';
+    tr.appendChild(th); tr.appendChild(h.el('td', null, value));
+    $('g-glance').appendChild(tr);
+  }
+
+  function render(g) {
+    document.title = g.name + ' — TableMCW';
+    var desc = document.querySelector('meta[name="description"]');
+    if (desc && g.tagline) desc.content = g.tagline;
+
+    var pitching = g.stage === 'Pitching';
+    var published = g.stage === 'Published';
+
+    $('g-badge').textContent = pitching
+      ? [g.stage, g.status_publisher].filter(Boolean).join(' · ')
+      : (g.status_play || g.stage);
+    $('g-name').textContent = g.name;
+    $('g-tagline').textContent = g.tagline || '';
+    h.chips(g).forEach(function (t) { $('g-chips').appendChild(h.el('span', 'chip', t)); });
+
+    var actions = $('g-actions');
+    var buy = h.safeUrl(g.buy_link);
+    var sheet = h.safeUrl(g.sell_sheet);
+    if (buy) {
+      var b = h.el('a', 'btn btn-gold', g.button_play || 'Buy it');
+      b.href = buy; b.target = '_blank'; b.rel = 'noopener';
+      actions.appendChild(b);
+    }
+    if (!published) {
+      var d = h.el('a', buy ? 'btn btn-line' : 'btn btn-gold', 'Book an online demo');
+      d.href = '#request';
+      actions.appendChild(d);
+    }
+    if (sheet) {
+      var s = h.el('a', 'btn btn-line', 'Open the sell sheet');
+      s.href = sheet; s.target = '_blank'; s.rel = 'noopener';
+      actions.appendChild(s);
+    }
+
+    var pic = sheet || h.safeUrl(g.card_image);
+    if (pic) {
+      $('g-figure').hidden = false;
+      $('g-figure-img').src = pic;
+      $('g-figure-img').alt = sheet ? g.name + ' sell sheet' : g.name;
+      $('g-figure-link').href = pic;
+      $('g-figure-cap').textContent = sheet ? 'The sell sheet. Click it to open full size.' : '';
+    }
+
+    (cfg.STAGES || []).forEach(function (st) {
+      var n = h.el('div', 'g-step', st.name);
+      if (st.name === g.stage) { n.className += ' is-here'; n.style.background = st.color; n.setAttribute('aria-current', 'step'); }
+      $('g-steps').appendChild(n);
+    });
+
+    var steps = (g.how_to_play || '').split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean);
+    if (steps.length) {
+      $('g-how-wrap').hidden = false;
+      steps.forEach(function (line, k) {
+        var parts = line.split('|');
+        var title = parts.length > 1 ? parts[0].trim() : '';
+        var text = (parts.length > 1 ? parts.slice(1).join('|') : parts[0]).trim();
+        var isWin = /^win/i.test(title);
+        var li = h.el('li');
+        li.appendChild(h.el('span', 'num' + (isWin ? ' win' : ''), isWin ? '★' : String(k + 1)));
+        var div = h.el('div');
+        if (title) { div.appendChild(h.el('b', null, title + '.')); div.appendChild(document.createTextNode(' ')); }
+        div.appendChild(document.createTextNode(text));
+        li.appendChild(div);
+        $('g-how').appendChild(li);
+      });
+    }
+    if (g.pitch) { $('g-about-wrap').hidden = false; $('g-about').textContent = g.pitch; }
+
+    row('Players', g.players);
+    row('Play time', g.time);
+    row('Ages', g.ages);
+    row('Components', g.components);
+    row('Mechanisms', g.mechanisms);
+    row('Prototype', g.prototype);
+    row('Stage', [g.stage, pitching ? g.status_publisher : g.status_play].filter(Boolean).join(' · '));
+
+    if (!published) {
+      $('request').hidden = false;
+      $('g-form-game').value = g.name;
+      var form = document.querySelector('form[data-form="game-request"]');
+      form.setAttribute('data-subject', g.name + ': request from tablemcw.com');
+      $('g-form-p').textContent = 'Tell me who you are and I’ll set up an online demo of ' + g.name +
+        ' with bots at a time that works for you, or send a prototype copy.';
+    }
+
+    $('game-loading').hidden = true;
+    $('game').hidden = false;
+  }
+
+  function missing() {
+    $('game-loading').hidden = true;
+    $('game-missing').hidden = false;
+    document.title = 'Game not found — TableMCW';
+  }
+
+  window.loadGames().then(function (list) {
+    var g = list.filter(function (x) { return x.id === id; })[0];
+    if (g) render(g); else missing();
+  }).catch(function (e) { console.error(e); missing(); });
+})();
