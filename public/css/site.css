@@ -296,3 +296,71 @@ h1, h2, h3 { margin: 0; }
   .pc, .hero-logo, .hero-cta, .skeleton { animation: none !important; }
   .gcard, .wood-btn, [data-game="acres"] .btn { transition: none; }
 }
+
+/* Videos page (/videos). The player sits on the green band like a screen on the table; under it a slate (the
+   ruled card a film crew holds up before a take) says what's playing. Settings live in js/videos.js. */
+.v-stage { padding-bottom: 56px; }
+.v-intro { padding-top: 48px; padding-bottom: 40px; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 24px 56px; align-items: end; }
+.v-intro h1 { font-size: 72px; line-height: .98; font-weight: 900; font-stretch: 125%; letter-spacing: -.01em; text-wrap: balance; }
+.v-intro-side p { margin: 0 0 24px; max-width: 30em; color: #D6DDD6; }
+.v-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.v-player { position: relative; aspect-ratio: 16 / 9; background: var(--ink); }
+.v-player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.v-empty { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+.v-slate { margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-bottom: 2px solid var(--cream); }
+.v-slate div { padding: 14px 16px 14px 0; display: flex; flex-direction: column; gap: 2px; }
+.v-slate div + div { padding-left: 16px; border-left: 1px solid rgba(244, 242, 234, .3); }
+.v-slate dt { font-size: 12px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; color: var(--gold); }
+.v-slate dd { margin: 0; font-weight: 700; }
+.v-slate a { text-decoration: none; }
+
+.v-section { padding-top: 72px; padding-bottom: 72px; }
+.v-h2 { font-size: 40px; line-height: 1.06; font-weight: 850; font-stretch: 122%; margin-bottom: 28px; }
+.v-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 32px; }
+.v-card { display: flex; flex-direction: column; gap: 10px; text-decoration: none; }
+.v-thumb { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; background: #E2DFD2; }
+.v-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .25s ease; }
+.v-play { position: absolute; left: 0; bottom: 0; background: var(--gold); color: var(--ink); font-size: 13px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; padding: 8px 14px; }
+.v-card:hover { color: inherit; }
+.v-card:hover .v-thumb img { transform: scale(1.03); }
+.v-card:hover h3 { text-decoration: underline; }
+.v-note { font-size: 12px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; color: #A35F14; }
+.v-card h3 { font-size: 22px; line-height: 1.2; font-weight: 800; font-stretch: 110%; }
+
+.v-upcoming-wrap { padding-top: 0; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 24px 64px; }
+.v-side-head p { margin: 0; color: var(--muted); max-width: 26em; }
+.v-upcoming { list-style: none; margin: 0; padding: 0; counter-reset: take; }
+.v-upcoming li { counter-increment: take; display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 4px 24px; padding: 24px 0; border-top: 2px solid var(--ink); }
+.v-upcoming li:last-child { border-bottom: 2px solid var(--ink); }
+.v-upcoming li::before { content: 'Take ' counter(take); grid-row: span 2; font-size: 12px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); padding-top: 8px; }
+.v-upcoming h3 { font-size: 26px; line-height: 1.15; font-weight: 850; font-stretch: 118%; }
+.v-upcoming p { margin: 0; max-width: 38em; }
+
+.v-follow-band { background: #EAE7DB; }
+.v-follow { list-style: none; margin: 0; padding: 0; }
+.v-follow li { border-top: 1px solid #C9C5B5; }
+.v-follow li:last-child { border-bottom: 1px solid #C9C5B5; }
+.v-follow-row { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr) minmax(0, 5fr) 130px; gap: 4px 24px; align-items: baseline; padding: 22px 0; text-decoration: none; }
+.v-follow-name { font-size: 30px; line-height: 1.1; font-weight: 900; font-stretch: 125%; }
+.v-follow-handle { font-weight: 700; color: var(--green); }
+.v-follow-blurb { color: var(--muted); }
+.v-follow-go { font-weight: 800; color: var(--green); text-align: right; }
+.v-follow-row:hover { color: inherit; }
+.v-follow-row:hover .v-follow-go, .v-follow-row:hover .v-follow-name { color: #A35F14; }
+
+@media (max-width: 900px) {
+  .v-intro, .v-upcoming-wrap { grid-template-columns: minmax(0, 1fr); }
+  .v-slate { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .v-slate div:nth-child(3) { padding-left: 0; border-left: 0; }
+  .v-slate div:nth-child(n+3) { border-top: 1px solid rgba(244, 242, 234, .3); }
+  .v-follow-row { grid-template-columns: minmax(0, 1fr) auto; }
+  .v-follow-go { text-align: left; }
+  .v-follow-blurb { grid-column: 1 / -1; }
+}
+@media (max-width: 560px) {
+  .v-intro h1 { font-size: 48px; }
+  .v-h2 { font-size: 32px; }
+  .v-upcoming li { grid-template-columns: minmax(0, 1fr); }
+  .v-upcoming li::before { grid-row: auto; padding-top: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .v-thumb img { transition: none; } }

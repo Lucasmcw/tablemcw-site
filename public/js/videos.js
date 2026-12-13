@@ -1,0 +1,89 @@
+/* Videos page (/videos). Everything you'd want to change is in SETTINGS.
+   The big player always shows the channel's newest uploads; nothing to update there. */
+
+var SETTINGS = {
+  // YouTube channel ID (starts with UC). The player shows this channel's uploads, newest first.
+  youtubeChannelId: 'UC7afQFd4v-GgoIjmEuc8nSw',
+
+  // Featured videos under the player. id = the part after watch?v= (or after shorts/).
+  // note = one short line shown above the title (optional).
+  featured: [
+    { id: 'Vh-sQ4H7ygI', title: "We're spelling WHAT? | Let's Allplay: Jibber Jabble", note: 'Collab with Allplay' }
+  ],
+
+  // Series in the works. Set show: false to hide one; delete the line once it's live.
+  upcoming: [
+    { title: 'Prototype to Pitch', text: "Two new games, Molehill and Nicked 'Em, followed from the first notebook page to a prototype I can pitch to publishers.", show: true },
+    { title: 'How to play Acres', text: 'A full teach of Acres, start to finish, so you can play it the night it arrives.', show: true }
+  ],
+
+  // Where to follow. Set show: true/false to show or hide one.
+  socials: [
+    { key: 'youtube',   name: 'YouTube',   handle: '@TableMCW', url: 'https://www.youtube.com/@TableMCW',  blurb: 'Playthroughs, design diaries and long-form videos.', action: 'Subscribe', show: true },
+    { key: 'tiktok',    name: 'TikTok',    handle: '@tablemcw', url: 'https://www.tiktok.com/@tablemcw',   blurb: 'Quick rules, table moments and prototype peeks.',    action: 'Follow',    show: true },
+    { key: 'instagram', name: 'Instagram', handle: '@tablemcw', url: 'https://www.instagram.com/tablemcw', blurb: 'Photos from game nights, components and cons.',      action: 'Follow',    show: false }
+  ]
+};
+
+(function () {
+  function make(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
+  function ext(a, url) { a.href = url; a.target = '_blank'; a.rel = 'noopener'; return a; }
+  function frame(src, title) {
+    var f = document.createElement('iframe');
+    f.src = src; f.title = title; f.loading = 'lazy'; f.allowFullscreen = true;
+    f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+    return f;
+  }
+
+  // Player: channel uploads playlist (UC… → UU…), else the first featured video.
+  var player = document.getElementById('v-player');
+  var cid = (SETTINGS.youtubeChannelId || '').trim();
+  if (/^UC[\w-]{22}$/.test(cid)) {
+    player.appendChild(frame('https://www.youtube-nocookie.com/embed/videoseries?list=UU' + cid.slice(2), 'Latest TableMCW videos'));
+  } else if (SETTINGS.featured.length) {
+    player.appendChild(frame('https://www.youtube-nocookie.com/embed/' + encodeURIComponent(SETTINGS.featured[0].id), SETTINGS.featured[0].title));
+  } else {
+    var empty = make('div', 'v-empty');
+    empty.appendChild(ext(make('a', 'btn btn-gold', 'Watch on YouTube'), 'https://www.youtube.com/@TableMCW'));
+    player.appendChild(empty);
+  }
+
+  // Featured
+  var grid = document.getElementById('v-featured');
+  if (!SETTINGS.featured.length) document.getElementById('featured').hidden = true;
+  SETTINGS.featured.forEach(function (v) {
+    var a = ext(make('a', 'v-card'), 'https://www.youtube.com/watch?v=' + encodeURIComponent(v.id));
+    var t = make('span', 'v-thumb');
+    var img = document.createElement('img');
+    img.src = 'https://i.ytimg.com/vi/' + encodeURIComponent(v.id) + '/hqdefault.jpg';
+    img.alt = ''; img.loading = 'lazy';
+    t.appendChild(img);
+    t.appendChild(make('span', 'v-play', 'Play'));
+    a.appendChild(t);
+    if (v.note) a.appendChild(make('span', 'v-note', v.note));
+    a.appendChild(make('h3', null, v.title || 'Watch on YouTube'));
+    grid.appendChild(a);
+  });
+
+  // Upcoming
+  var up = SETTINGS.upcoming.filter(function (u) { return u.show; });
+  var list = document.getElementById('v-upcoming');
+  if (!up.length) document.getElementById('upcoming').hidden = true;
+  up.forEach(function (u) {
+    var li = make('li');
+    li.appendChild(make('h3', null, u.title));
+    li.appendChild(make('p', null, u.text));
+    list.appendChild(li);
+  });
+
+  // Follow
+  var follow = document.getElementById('v-follow');
+  SETTINGS.socials.filter(function (s) { return s.show; }).forEach(function (s) {
+    var a = ext(make('a', 'v-follow-row'), s.url);
+    a.appendChild(make('span', 'v-follow-name', s.name));
+    a.appendChild(make('span', 'v-follow-handle', s.handle));
+    a.appendChild(make('span', 'v-follow-blurb', s.blurb));
+    a.appendChild(make('span', 'v-follow-go', s.action + ' →'));
+    var li = make('li'); li.appendChild(a); follow.appendChild(li);
+  });
+})();
