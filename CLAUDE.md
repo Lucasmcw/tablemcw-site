@@ -43,4 +43,5 @@ Context for Claude (or any developer) picking up work on tablemcw.com. Owner: Lu
 - Content gaps in the Sheet: Vacancy how-to-play; Push Luck Sudoku and Wondrous details; Wondrous buy link.
 - Dark Forest sell sheet needs a clean version (still says "Play online!", has a personal Gmail and typos).
 - Acres how-to-play video (the button links to youtube.com/@TableMCW until it exists).
-- Not built yet: Videos page (nav links to YouTube), About page, Prototype Academy content. (BoardGameGeek link: done, `bgg_link` column.)
+- Not built yet: Videos page (nav links to YouTube), About page.
+- Prototype Academy page (`public/prototype-academy.html`, Dec 13): built. Its two forms (`academy` help request, `toolkit` email signup) go through `forms.js` like the others; until `FORM_ENDPOINT` is set, Lucas sends the Toolkit PDF by hand. Update the template table and step links as videos and templates go live. (BoardGameGeek link: done, `bgg_link` column.)

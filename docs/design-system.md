@@ -41,6 +41,7 @@ Everything below exists in `public/css/site.css`. Reuse these before writing new
 | `.about`, `.about-photo`, `.about-text` | Photo + text row |
 | `.g-hero`, `.g-steps` / `.g-step.is-here`, `.g-detail`, `.how`, `.glance`, `.gallery` | Game page parts |
 | `.footer`, `.footer-row`, `.footer-brand`, `.footer-col`, `.footer-small` | Footer (copy from any page) |
+| `.acad-*` | Prototype Academy page: `.acad-hero` + `.acad-spec` (poker card template drawing with bleed/cut/safe key), `.acad-story`/`.acad-path`, `.acad-steps` (ruled numbered list), `.acad-table` |
 | `.notfound` | Simple centered message block (404, empty states) |
 | `[hidden]` | Always hides, even on flex elements |
 
