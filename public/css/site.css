@@ -297,22 +297,14 @@ h1, h2, h3 { margin: 0; }
   .gcard, .wood-btn, [data-game="acres"] .btn { transition: none; }
 }
 
-/* Videos page (/videos). The player sits on the green band like a screen on the table; under it a slate (the
-   ruled card a film crew holds up before a take) says what's playing. Settings live in js/videos.js. */
+/* Videos page (/videos). The player sits on the green band like a screen on the table. Settings live in js/videos.js. */
 .v-stage { padding-bottom: 56px; }
 .v-intro { padding-top: 48px; padding-bottom: 40px; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 24px 56px; align-items: end; }
 .v-intro h1 { font-size: 72px; line-height: .98; font-weight: 900; font-stretch: 125%; letter-spacing: -.01em; text-wrap: balance; }
-.v-intro-side p { margin: 0 0 24px; max-width: 30em; color: #D6DDD6; }
 .v-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 .v-player { position: relative; aspect-ratio: 16 / 9; background: var(--ink); }
 .v-player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .v-empty { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
-.v-slate { margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-bottom: 2px solid var(--cream); }
-.v-slate div { padding: 14px 16px 14px 0; display: flex; flex-direction: column; gap: 2px; }
-.v-slate div + div { padding-left: 16px; border-left: 1px solid rgba(244, 242, 234, .3); }
-.v-slate dt { font-size: 12px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; color: var(--gold); }
-.v-slate dd { margin: 0; font-weight: 700; }
-.v-slate a { text-decoration: none; }
 
 .v-section { padding-top: 72px; padding-bottom: 72px; }
 .v-h2 { font-size: 40px; line-height: 1.06; font-weight: 850; font-stretch: 122%; margin-bottom: 28px; }
@@ -350,10 +342,7 @@ h1, h2, h3 { margin: 0; }
 
 @media (max-width: 900px) {
   .v-intro, .v-upcoming-wrap { grid-template-columns: minmax(0, 1fr); }
-  .v-slate { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .v-slate div:nth-child(3) { padding-left: 0; border-left: 0; }
-  .v-slate div:nth-child(n+3) { border-top: 1px solid rgba(244, 242, 234, .3); }
-  .v-follow-row { grid-template-columns: minmax(0, 1fr) auto; }
+        .v-follow-row { grid-template-columns: minmax(0, 1fr) auto; }
   .v-follow-go { text-align: left; }
   .v-follow-blurb { grid-column: 1 / -1; }
 }

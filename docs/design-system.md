@@ -41,7 +41,7 @@ Everything below exists in `public/css/site.css`. Reuse these before writing new
 | `.g-hero`, `.g-steps` / `.g-step.is-here`, `.g-detail`, `.how`, `.glance`, `.gallery` | Game page parts |
 | `.footer`, `.footer-row`, `.footer-brand`, `.footer-col`, `.footer-small` | Footer (copy from any page) |
 | `.acad-*` | Prototype Academy page: `.acad-hero` (question headline), `.acad-proof` (number row), `.acad-story`/`.acad-path`, `.acad-steps` (ruled numbered list), `.acad-table` |
-| `.v-*` | Videos page: `.v-stage` (green band with `.v-player` and the `.v-slate` ruled info strip), `.v-grid`/`.v-card` featured videos, `.v-upcoming` ("Take 1, 2…" ruled list), `.v-follow` platform rows |
+| `.v-*` | Videos page: `.v-stage` (green band with `.v-player`), `.v-grid`/`.v-card` featured videos, `.v-upcoming` ("Take 1, 2…" ruled list), `.v-follow` platform rows |
 | `.notfound` | Simple centered message block (404, empty states) |
 | `[hidden]` | Always hides, even on flex elements |
 
