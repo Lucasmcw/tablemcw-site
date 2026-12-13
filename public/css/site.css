@@ -58,11 +58,11 @@ h1, h2, h3 { margin: 0; }
 @media (max-width: 760px) { .hero { min-height: 0; } .hero-row { justify-content: center; } .hero-logo { animation-name: settle-sm; } .hero-cta { margin: 0 auto; } }
 
 /* Home: Acres */
-.featured-top { padding-top: 72px; padding-bottom: 72px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 32px; align-items: center; }
-.featured-logo { grid-column: span 7; width: 100%; max-width: 680px; height: auto; display: block; }
-.featured-box { grid-column: span 5; width: 100%; max-width: 400px; height: auto; display: block; justify-self: center; filter: drop-shadow(0 18px 28px rgba(0,0,0,.35)); }
-@media (max-width: 760px) { .featured-top { grid-template-columns: minmax(0, 1fr); } .featured-logo, .featured-box { grid-column: auto; } .featured-box { max-width: 300px; } }
-.acres-body { padding-top: 80px; padding-bottom: 40px; display: flex; flex-direction: column; gap: 24px; }
+.featured-top { padding-top: 28px; padding-bottom: 28px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.featured-logo { width: 100%; max-width: 360px; height: auto; display: block; min-width: 0; flex: 0 1 360px; }
+.featured-box { width: 120px; flex: none; height: auto; display: block; filter: drop-shadow(0 10px 16px rgba(0,0,0,.35)); }
+@media (max-width: 560px) { .featured-logo { flex-basis: 220px; } .featured-box { width: 84px; } }
+.acres-body { padding-top: 56px; padding-bottom: 40px; display: flex; flex-direction: column; gap: 24px; }
 .acres-head { display: flex; flex-wrap: wrap; align-items: center; gap: 24px 40px; }
 .acres-head img { flex: 0 1 280px; width: 280px; min-width: 0; height: auto; display: block; }
 .acres-head h2 { flex: 1 1 420px; min-width: 0; font-weight: 700; font-size: 46px; line-height: 1.05; color: var(--green); }
