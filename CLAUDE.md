@@ -24,7 +24,7 @@ Context for Claude (or any developer) picking up work on tablemcw.com. Owner: Lu
 | Design mockups | claude.ai artifacts: home page canvas `ba9d1feb-9dec-40bd-9bba-cf5ec8f2b730`, game page template `f094e8a5-3225-4cde-ad02-b81acb54ace9`, brand kit `b4991bfc-7947-45f6-a869-5ea25e932edb`, logo animation `f3b92bd4-198b-41d1-880d-b7a6dc51af06` |
 
 ## How the pages work
-- `public/index.html` — home. Hand-built sections; only the game board (`#board`) and the publisher form's game list come from the Sheet (`js/home.js`).
+- `public/index.html` — home. Screen 1 is the hero (logo animation, Buy Games / Learn More; exactly one screen tall). Screen 2 is everything Acres in one screen (`#featured`, `.acres-screen`: logo, pitch, facts, wood buttons on the left; season-tab board photo with the box over its corner on the right). Hand-built sections; only the game board (`#board`) and the publisher form's game list come from the Sheet (`js/home.js`).
 - `public/game.html` — one template for every game. `/games/<id>` is rewritten to it by `public/_redirects` (`/games/* /game 200`); `js/game.js` fills it from the Sheet row with that id. Empty cells hide their section.
 - `game.js` sets `<body data-game="<id>">`, so one game can get its own look in `site.css` without touching the others. Acres uses it: log buttons (`assets/acres/log.webp`, 9-slice border-image), the ink truck parked above its stage, and three of Dylan's action icons under "About the game".
 - `js/games.js` loads the Sheet CSV, falls back to `public/data/games.csv`, and has helpers (`gameHelpers.el`, `.chips` (players/time/ages list), `.safeUrl`, `.pageUrl`, `.stageColor`). Always build DOM with `textContent`, never `innerHTML` with Sheet data.

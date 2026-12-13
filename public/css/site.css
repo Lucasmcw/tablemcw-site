@@ -35,7 +35,7 @@ h1, h2, h3 { margin: 0; }
 .btn-ink:hover { color: var(--gold); }
 
 /* Home: opening logo */
-.hero { min-height: 860px; display: flex; flex-direction: column; overflow: hidden; }
+.hero { min-height: max(640px, 100svh); display: flex; flex-direction: column; overflow: hidden; }
 .hero-row { flex: 1; width: 100%; padding-top: 40px; padding-bottom: 72px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 40px; }
 .hero-logo { width: min(410px, 100%); min-width: 0; transform-origin: 50% 50%; animation: settle .8s 2.3s cubic-bezier(.65,0,.35,1) both; }
 .hero-logo svg { display: block; width: 100%; height: auto; fill: var(--cream); overflow: visible; }
@@ -58,31 +58,35 @@ h1, h2, h3 { margin: 0; }
 @media (max-width: 760px) { .hero { min-height: 0; } .hero-row { justify-content: center; } .hero-logo { animation-name: settle-sm; } .hero-cta { margin: 0 auto; } }
 
 /* Home: Acres */
-.featured-top { padding-top: 28px; padding-bottom: 28px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-.featured-logo { width: 100%; max-width: 360px; height: auto; display: block; min-width: 0; flex: 0 1 360px; }
-.featured-box { width: 120px; flex: none; height: auto; display: block; filter: drop-shadow(0 10px 16px rgba(0,0,0,.35)); }
-@media (max-width: 560px) { .featured-logo { flex-basis: 220px; } .featured-box { width: 84px; } }
-.acres-body { padding-top: 56px; padding-bottom: 40px; display: flex; flex-direction: column; gap: 24px; }
-.acres-head { display: flex; flex-wrap: wrap; align-items: center; gap: 24px 40px; }
-.acres-head img { flex: 0 1 280px; width: 280px; min-width: 0; height: auto; display: block; }
-.acres-head h2 { flex: 1 1 420px; min-width: 0; font-weight: 700; font-size: 46px; line-height: 1.05; color: var(--green); }
-.acres-body p { margin: 0; max-width: 38em; }
-.wood-row { display: flex; flex-wrap: wrap; gap: 12px; }
-.wood-btn { display: inline-block; min-width: 250px; min-height: 64px; padding: 20px 40px; text-align: center; text-decoration: none; color: var(--cream); font-weight: 700; font-size: 19px; letter-spacing: .01em; text-shadow: 0 1px 0 rgba(0,0,0,.45); background: url(/assets/acres/wood-board.webp) center / 100% 100% no-repeat; transition: transform .15s; }
+/* Home: Acres. One full screen after the hero: copy on the left, the board photo (season tabs) with the box over its corner on the right. */
+.acres { background: var(--cream); }
+.acres-screen { min-height: 100svh; padding-top: 48px; padding-bottom: 48px; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; align-items: center; }
+.acres-copy { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+.acres-logo { width: 100%; max-width: 380px; height: auto; display: block; margin-left: -6px; }
+.acres-copy h2 { font-weight: 700; font-size: 40px; line-height: 1.05; color: var(--green); }
+.acres-copy p { margin: 0; max-width: 32em; }
+.acres-facts { display: flex; flex-wrap: wrap; gap: 4px 0; font-size: 16px; color: var(--muted); }
+.acres-facts span + span::before { content: "·"; margin: 0 .6em; }
+.acres-facts b { color: var(--green); font-size: 20px; }
+.wood-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+.wood-btn { display: inline-block; min-height: 58px; padding: 18px 28px; text-align: center; text-decoration: none; color: var(--cream); font-weight: 700; font-size: 17px; letter-spacing: .01em; text-shadow: 0 1px 0 rgba(0,0,0,.45); background: url(/assets/acres/wood-board.webp) center / 100% 100% no-repeat; transition: transform .15s; }
 .wood-btn:hover { color: var(--gold); transform: translateY(-2px); }
-.facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px; text-align: center; }
-.facts div { border-top: 2px solid var(--ink); padding: 14px 4px; }
-.facts b { display: block; font-weight: 700; font-size: 30px; color: var(--green); }
-.seasons-wrap { padding-top: 24px; padding-bottom: 88px; }
-.seasons { background: var(--green); color: var(--cream); padding: 28px; display: flex; flex-wrap: wrap; gap: 28px; align-items: stretch; }
-.seasons-text { flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 18px; }
-.seasons-kicker { font-size: 16px; font-weight: 700; color: var(--gold); }
-.season-tabs { display: flex; flex-direction: column; gap: 6px; }
-.season-tab { font: inherit; text-align: left; font-weight: 700; font-size: 30px; padding: 10px 16px; min-height: 48px; border: 0; cursor: pointer; background: transparent; color: var(--cream); opacity: .75; }
-.season-tab[aria-selected="true"] { background: var(--gold); color: var(--ink); opacity: 1; }
-.season-rule { margin: 0; font-size: 18px; line-height: 1.5; max-width: 26em; }
-.season-photo { flex: 2 1 560px; min-width: 0; position: relative; aspect-ratio: 3 / 2; overflow: hidden; background: #E6D8B4; }
+.acres-visual { position: relative; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 24px; align-items: start; }
+.season-photo { grid-column: 1 / -1; position: relative; aspect-ratio: 3 / 2; max-height: calc(100svh - 260px); width: 100%; overflow: hidden; background: #E6D8B4; }
 .season-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.acres-box { position: absolute; top: -28px; right: -20px; width: 150px; height: auto; filter: drop-shadow(0 14px 20px rgba(0,0,0,.4)); pointer-events: none; }
+.season-tabs { display: flex; flex-wrap: wrap; gap: 4px 26px; margin-top: 16px; }
+.season-tab { font: inherit; font-weight: 700; font-size: 22px; padding: 6px 0; min-height: 44px; border: 0; border-bottom: 4px solid transparent; cursor: pointer; background: none; color: var(--muted); }
+.season-tab[aria-selected="true"] { color: var(--green); border-bottom-color: var(--gold); }
+.season-rule { grid-column: 1 / -1; margin: 10px 0 0; font-size: 17px; line-height: 1.5; max-width: 38em; min-height: 3em; }
+@media (max-width: 900px) {
+  .acres-screen { min-height: 0; grid-template-columns: minmax(0, 1fr); gap: 36px; padding-top: 40px; padding-bottom: 56px; }
+  .acres-logo { max-width: 280px; }
+  .acres-copy h2 { font-size: 32px; }
+  .season-photo { max-height: none; }
+  .acres-box { width: 96px; top: -20px; right: -6px; }
+  .season-tab { font-size: 19px; }
+}
 
 /* Game board */
 .shelf { padding-top: 80px; padding-bottom: 80px; }
