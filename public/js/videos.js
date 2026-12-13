@@ -11,10 +11,15 @@ var SETTINGS = {
     { id: 'Vh-sQ4H7ygI', title: "We're spelling WHAT? | Let's Allplay: Jibber Jabble", note: 'Collab with Allplay' }
   ],
 
-  // Series in the works. Set show: false to hide one; delete the line once it's live.
-  upcoming: [
-    { title: 'Prototype to Pitch', text: "Two new games, Molehill and Nicked 'Em, followed from the first notebook page to a prototype I can pitch to publishers.", show: true },
-    { title: 'How to play Acres', text: 'A full teach of Acres, start to finish, so you can play it the night it arrives.', show: true }
+  // TikToks in the row under "Worth a watch", newest first. id = the number at the end of the video's link
+  // (tiktok.com/@tablemcw/video/THIS-NUMBER). Add a new one at the top; drop old ones off the bottom.
+  tiktoks: [
+    { id: '7674356520724843806', caption: 'One day at Gen Con: the big hall, new releases and Panda Manufacturing' },
+    { id: '7673340101585341726', caption: 'RIP summer, Katie' },
+    { id: '7664398600457162014', caption: 'Baby McWhirter is coming to a table near you' },
+    { id: '7660430338090339614', caption: 'Does this thing still work?' },
+    { id: '7630247607851552030', caption: "There aren't enough words" },
+    { id: '7629895478146059551', caption: "He's done it again: a masterpiece" }
   ],
 
   // Where to follow. Set show: true/false to show or hide one.
@@ -65,15 +70,24 @@ var SETTINGS = {
     grid.appendChild(a);
   });
 
-  // Upcoming
-  var up = SETTINGS.upcoming.filter(function (u) { return u.show; });
-  var list = document.getElementById('v-upcoming');
-  if (!up.length) document.getElementById('upcoming').hidden = true;
-  up.forEach(function (u) {
-    var li = make('li');
-    li.appendChild(make('h3', null, u.title));
-    li.appendChild(make('p', null, u.text));
-    list.appendChild(li);
+  // TikTok row
+  var tt = SETTINGS.tiktoks.filter(function (t) { return /^\d{8,25}$/.test(String(t.id)); });
+  var row = document.getElementById('v-tiktok');
+  if (!tt.length) document.getElementById('tiktok').hidden = true;
+  tt.forEach(function (t) {
+    var li = make('li', 'v-tt-item');
+    var box = make('div', 'v-tt-frame');
+    box.appendChild(frame('https://www.tiktok.com/player/v1/' + t.id + '?description=0&music_info=0&rel=0', t.caption || 'TableMCW on TikTok'));
+    li.appendChild(box);
+    if (t.caption) li.appendChild(make('p', null, t.caption));
+    row.appendChild(li);
+  });
+  [].forEach.call(document.querySelectorAll('.v-tt-btn'), function (b) {
+    b.addEventListener('click', function () {
+      var step = row.querySelector('.v-tt-item');
+      var w = step ? step.getBoundingClientRect().width + 24 : 300;
+      row.scrollBy({ left: Number(b.dataset.dir) * w * 2, behavior: 'smooth' });
+    });
   });
 
   // Follow
