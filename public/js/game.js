@@ -58,6 +58,12 @@
       vi.href = video; vi.target = '_blank'; vi.rel = 'noopener';
       actions.appendChild(vi);
     }
+    var bgg = h.safeUrl(g.bgg_link);
+    if (bgg) {
+      var bg = h.el('a', 'btn btn-line', 'BoardGameGeek');
+      bg.href = bgg; bg.target = '_blank'; bg.rel = 'noopener';
+      actions.appendChild(bg);
+    }
     if (sheet) {
       var s = h.el('a', 'btn btn-line', 'Open the sell sheet');
       s.href = sheet; s.target = '_blank'; s.rel = 'noopener';

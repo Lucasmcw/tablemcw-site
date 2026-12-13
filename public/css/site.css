@@ -205,7 +205,7 @@ h1, h2, h3 { margin: 0; }
 .g-form { background: var(--green); color: var(--cream); }
 
 /* Game page: Acres. Buttons are Dylan Chase's log (9-slice: the round ends keep their shape, the grain stretches). */
-[data-game="acres"] .btn { min-width: 230px; min-height: 66px; padding: 14px 30px; border-style: solid; border-color: transparent; border-width: 0 18px; border-image: url(/assets/acres/log.webp) 0 37 fill / 0 18px stretch; background: none; color: var(--cream); font-family: var(--slab); font-weight: 400; font-size: 19px; letter-spacing: .01em; text-shadow: 0 1px 0 rgba(0,0,0,.55), 0 0 6px rgba(40,22,8,.55); transition: transform .15s; }
+[data-game="acres"] .btn { white-space: nowrap; min-width: 230px; min-height: 66px; padding: 14px 30px; border-style: solid; border-color: transparent; border-width: 0 18px; border-image: url(/assets/acres/log.webp) 0 37 fill / 0 18px stretch; background: none; color: var(--cream); font-family: var(--slab); font-weight: 400; font-size: 19px; letter-spacing: .01em; text-shadow: 0 1px 0 rgba(0,0,0,.55), 0 0 6px rgba(40,22,8,.55); transition: transform .15s; }
 [data-game="acres"] .btn:hover { color: var(--gold); transform: translateY(-2px); }
 [data-game="acres"] .g-hero h1 { font-family: var(--slab); font-weight: 400; font-stretch: normal; letter-spacing: 0; }
 [data-game="acres"] .g-steps { row-gap: 6px; }
