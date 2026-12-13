@@ -217,9 +217,19 @@ h1, h2, h3 { margin: 0; }
 .notfound { padding-top: 96px; padding-bottom: 120px; display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
 
 /* Prototype Academy. The page borrows from a print template: bleed tint, cut line, dashed safe zone. */
-.acad-hero { padding-top: 64px; padding-bottom: 88px; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 48px 64px; align-items: center; }
+.acad-hero { padding-top: 64px; padding-bottom: 64px; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 48px 64px; align-items: center; }
 .acad-hero-text { display: flex; flex-direction: column; gap: 24px; }
-.acad-title { font-size: 92px; line-height: .92; font-weight: 900; font-stretch: 125%; letter-spacing: -.015em; color: var(--green); }
+.acad-title { font-size: 76px; line-height: .98; font-weight: 900; font-stretch: 125%; letter-spacing: -.015em; color: var(--green); max-width: 11em; }
+.acad-name { margin: 0; font-weight: 850; font-stretch: 125%; font-size: 17px; letter-spacing: .02em; color: var(--ink); }
+.acad-actions { align-items: center; gap: 12px 24px !important; }
+.acad-yes { font-weight: 850; font-stretch: 115%; font-size: 20px; padding: 16px 28px; }
+.acad-alt { font-weight: 800; color: var(--green); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.acad-small { margin: 0; font-size: 15px; color: var(--muted); max-width: 34em; }
+.acad-proof { margin: 0 0 80px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); }
+.acad-proof div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 4px; padding: 22px 20px 22px 0; }
+.acad-proof div + div { padding-left: 20px; border-left: 1px solid #D9D6C8; }
+.acad-proof dd { margin: 0; font-size: 56px; line-height: 1; font-weight: 900; font-stretch: 125%; color: var(--green); }
+.acad-proof dt { font-size: 15px; font-weight: 700; color: var(--muted); }
 .acad-lede { margin: 0; font-size: 21px; line-height: 1.45; max-width: 30em; }
 .acad-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 .acad-spec { margin: 0; display: flex; flex-direction: column; gap: 20px; width: 100%; max-width: 420px; justify-self: end; }
@@ -278,7 +288,11 @@ h1, h2, h3 { margin: 0; }
   .acad-spec { justify-self: start; }
 }
 @media (max-width: 700px) {
-  .acad-title { font-size: 50px; }
+  .acad-title { font-size: 42px; }
+  .acad-proof { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 56px; }
+  .acad-proof div:nth-child(3) { padding-left: 0; border-left: 0; }
+  .acad-proof div:nth-child(n+3) { border-top: 1px solid #D9D6C8; }
+  .acad-proof dd { font-size: 44px; }
   .acad-h2 { font-size: 38px; }
   .acad-hero { padding-top: 40px; padding-bottom: 64px; }
   .acad-steps li { grid-template-columns: minmax(0, 1fr); }
