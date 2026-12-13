@@ -19,6 +19,10 @@
     var desc = document.querySelector('meta[name="description"]');
     if (desc && g.tagline) desc.content = g.tagline;
 
+    // Lets css/site.css give a game its own look, e.g. [data-game="acres"] .btn
+    document.body.setAttribute('data-game', g.id);
+    var isAcres = g.id === 'acres';
+
     var pitching = g.stage === 'Pitching';
     var published = g.stage === 'Published';
 
@@ -74,6 +78,16 @@
       if (st.name === g.stage) { n.className += ' is-here'; n.style.background = st.color; n.setAttribute('aria-current', 'step'); }
       $('g-steps').appendChild(n);
     });
+    if (isAcres) {
+      // The log truck parks above the stage the game has reached.
+      var at = (cfg.STAGES || []).map(function (st) { return st.name; }).indexOf(g.stage);
+      if (at > -1) {
+        var truck = h.el('img', 'g-truck');
+        truck.src = '/assets/acres/truck-ink.webp'; truck.alt = ''; truck.width = 320; truck.height = 175;
+        truck.style.gridColumn = String(at + 1);
+        $('g-steps').appendChild(truck);
+      }
+    }
 
     var steps = (g.how_to_play || '').split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean);
     if (steps.length) {
@@ -93,6 +107,7 @@
       });
     }
     if (g.pitch) { $('g-about-wrap').hidden = false; $('g-about').textContent = g.pitch; }
+    if (isAcres) $('g-acres-verbs').hidden = false;
 
     row('Players', g.players);
     row('Play time', g.time);
