@@ -66,9 +66,12 @@
       actions.appendChild(s);
     }
 
-    var pic = sheet || h.safeUrl(g.card_image);
+    var pageImg = h.safeUrl(g.page_image);
+    var pic = sheet || pageImg || h.safeUrl(g.card_image);
     if (pic) {
       $('g-figure').hidden = false;
+      // A cut-out picture (like a box shot) sits on the dark band without a frame.
+      if (!sheet && pageImg) $('g-figure').classList.add('is-cutout');
       $('g-figure-img').src = pic;
       $('g-figure-img').alt = sheet ? g.name + ' sell sheet' : g.name;
       $('g-figure-link').href = pic;

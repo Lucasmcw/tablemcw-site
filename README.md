@@ -48,6 +48,7 @@ The game board on the home page and every game page are built from the Games She
 | `rules_link` | Link to the rules (adds a "Read the rules" button) |
 | `video_link` | Link to a how-to-play video (adds a "Watch how to play" button) |
 | `bgg_link` | Link to the game's BoardGameGeek page (adds a "BoardGameGeek" button) |
+| `page_image` | Picture for the top of the game page, in place of `card_image` (e.g. a cut-out box shot, shown without a frame). A sell sheet still takes priority. |
 
 Empty cells are fine: that part of the page simply doesn't appear.
 
