@@ -75,7 +75,8 @@
       $('g-figure-img').src = pic;
       $('g-figure-img').alt = sheet ? g.name + ' sell sheet' : g.name;
       $('g-figure-link').href = pic;
-      $('g-figure-cap').textContent = sheet ? 'The sell sheet. Click it to open full size.' : '';
+      $('g-figure-cap').textContent = sheet ? 'Sell Sheet' : '';
+      $('g-figure-cap').hidden = !sheet;
     }
 
     (cfg.STAGES || []).forEach(function (st) {

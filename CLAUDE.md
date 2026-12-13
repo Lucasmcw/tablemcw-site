@@ -26,10 +26,11 @@ Context for Claude (or any developer) picking up work on tablemcw.com. Owner: Lu
 ## How the pages work
 - `public/index.html` — home. Hand-built sections; only the game board (`#board`) and the publisher form's game list come from the Sheet (`js/home.js`).
 - `public/game.html` — one template for every game. `/games/<id>` is rewritten to it by `public/_redirects` (`/games/* /game 200`); `js/game.js` fills it from the Sheet row with that id. Empty cells hide their section.
-- `game.js` sets `<body data-game="<id>">`, so one game can get its own look in `site.css` without touching the others. Acres uses it: log buttons (`assets/acres/log.webp`, 9-slice border-image), Alfa Slab title, the ink truck parked above its stage, and three of Dylan's action icons under "About the game".
+- `game.js` sets `<body data-game="<id>">`, so one game can get its own look in `site.css` without touching the others. Acres uses it: log buttons (`assets/acres/log.webp`, 9-slice border-image), the ink truck parked above its stage, and three of Dylan's action icons under "About the game".
 - `js/games.js` loads the Sheet CSV, falls back to `public/data/games.csv`, and has helpers (`gameHelpers.el`, `.chips` (players/time/ages list), `.safeUrl`, `.pageUrl`, `.stageColor`). Always build DOM with `textContent`, never `innerHTML` with Sheet data.
 - `js/forms.js` handles every `<form data-form="…">`: runs an invisible Turnstile check and POSTs to `/api/form` (`src/worker.js`), which saves to D1. New form names must be added to `FORMS` in `src/worker.js`. Include the hidden `_gotcha` honeypot. `data-download` shows a download link after success.
-- Fonts are self-hosted in `public/assets/fonts` (Archivo variable, Alfa Slab One). Don't add Google Fonts links.
+- Fonts are self-hosted in `public/assets/fonts` (Archivo only, regular 400 and bold 700, normal width; no second font). Don't add Google Fonts links.
+- **Copy style:** write full, plain sentences. No clipped fragments ("Free now, free later.", "The sell sheet. Click to open."), no taglines stacked as fragments. Labels and headings can be short ("Sell Sheet").
 - `public/videos.html` — Videos. Static page; `js/videos.js` builds the player, featured cards and follow rows; the TikTok section is TikTok's profile widget (an iframe of tiktok.com/embed/@tablemcw) from its `SETTINGS` block (no Sheet).
 - `public/about.html` — About. Static page, no JS beyond the signup form.
 - `public/404.html` is served for unknown paths (`not_found_handling: 404-page`).

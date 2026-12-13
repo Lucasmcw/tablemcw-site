@@ -14,8 +14,7 @@ Everything below exists in `public/css/site.css`. Reuse these before writing new
 | Lanes / tints | #EAE7DB lanes, #E2DFD2 inactive steps, #F7F6F0 card footers | |
 
 ## Type
-- **Archivo** (variable: weight 100–900, width 62–125%) for everything. Headings use heavy weight + extended width: e.g. `font-weight:850; font-stretch:125%`.
-- **Alfa Slab One** (`var(--slab)`) only for the Acres section, to match the game's box.
+- **One font only: Archivo**, at normal width, in two weights: 400 (regular) and 700 (bold). No condensed/expanded widths (`font-stretch`), no other families, Acres included.
 - Scale: hero h1 72px (52px on phones) · section h2 `.big` 48px (38px phones) · form/section h2 36–40px · body 17px/1.55 · small 14–15px · status labels 12px uppercase.
 - Line length: `max-width: 34–38em` on paragraphs.
 

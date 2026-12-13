@@ -120,4 +120,4 @@ The site lives in the GitHub repository `Lucasmcw/tablemcw-site`. Cloudflare (Wo
 
 ## Credits
 
-Fonts: Archivo and Alfa Slab One, both under the SIL Open Font License (see `assets/fonts/`). Acres art by Dylan Chase. Everything else © TableMCW LLC.
+Font: Archivo, under the SIL Open Font License (see `assets/fonts/`). Acres art by Dylan Chase. Everything else © TableMCW LLC.
