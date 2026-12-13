@@ -37,7 +37,7 @@ h1, h2, h3 { margin: 0; }
 
 /* Home: opening logo */
 .hero { min-height: 860px; display: flex; flex-direction: column; overflow: hidden; }
-.hero-row { flex: 1; width: 100%; padding-top: 40px; padding-bottom: 72px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 40px; }
+.hero-row { flex: 1; width: 100%; padding-top: 40px; padding-bottom: 72px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 40px; }
 .hero-logo { width: min(410px, 100%); min-width: 0; transform-origin: 50% 50%; animation: settle .8s 2.3s cubic-bezier(.65,0,.35,1) both; }
 .hero-logo svg { display: block; width: 100%; height: auto; fill: var(--cream); overflow: visible; }
 .hero-cta { display: flex; flex-direction: column; gap: 12px; width: min(280px, 100%); animation: rise .5s 2.9s cubic-bezier(.2,.9,.25,1) both; }
@@ -53,7 +53,7 @@ h1, h2, h3 { margin: 0; }
 @keyframes land { from { transform: translateY(-520px); opacity: 0; } 78% { transform: translateY(10px); opacity: 1; } }
 @keyframes flip { from { transform: translateY(420px) rotate(-180deg); opacity: 0; } }
 @keyframes box { from { transform: translateY(-380px) rotate(-7deg); opacity: 0; } 80% { transform: translateY(6px); opacity: 1; } }
-@keyframes settle { from { transform: translateX(calc(min(1240px, 100vw) / 2 - 24px - 50%)) scale(2); } }
+@keyframes settle { from { transform: translateX(160px) scale(2); } }
 @keyframes settle-sm { from { transform: scale(1.5); } }
 @keyframes rise { from { opacity: 0; transform: translateY(16px); } }
 @media (max-width: 760px) { .hero { min-height: 0; } .hero-row { justify-content: center; } .hero-logo { animation-name: settle-sm; } .hero-cta { margin: 0 auto; } }
