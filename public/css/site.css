@@ -342,7 +342,7 @@ h1, h2, h3 { margin: 0; }
 
 @media (max-width: 900px) {
   .v-intro, .v-upcoming-wrap { grid-template-columns: minmax(0, 1fr); }
-        .v-follow-row { grid-template-columns: minmax(0, 1fr) auto; }
+  .v-follow-row { grid-template-columns: minmax(0, 1fr) auto; }
   .v-follow-go { text-align: left; }
   .v-follow-blurb { grid-column: 1 / -1; }
 }
