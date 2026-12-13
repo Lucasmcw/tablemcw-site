@@ -1,10 +1,22 @@
 id,name,stage,order,show,tagline,players,time,ages,card_image,status_play,status_publisher,button_play,buy_link,pitch,sell_sheet,how_to_play,components,mechanisms,prototype,photos,rules_link,video_link
-molehill,Molehill,Prototype,1,yes,Moles bid underground in a game of holding out the longest.,3–6,,,,In the workshop,,,,,,,,,,,,
-nicked-em,Nicked ’Em,Prototype,2,yes,A noir heist card game of blind lures and stolen points.,,,,,In the workshop,,,,,,,,,,,,
-vacancy,Vacancy,Prototype,3,yes,Hermit crabs line up for new shells.,,,,,In the workshop,,,,,,,,,,,,
-museum-after-midnight,Museum After Midnight,Playtesting,1,yes,"Exhibits come alive, grab treasures and BOO your rivals, then race home before dawn.",2–7,,,,In playtesting,,,,,,,,,,,,
+molehill,Molehill,Prototype,1,yes,Moles bid underground in a game of holding out the longest.,3–6,,,,In the workshop,,,,"Blind moles bid for buried treasure. Everyone closes their eyes and raises a paw; the last paws still up win the cards, but every second you hold costs time you can't get back. Spend the most time and you lose, no matter how much you've dug up.",,"Close your eyes | The Auctioneer reveals cards. Everyone else closes their eyes and raises a paw.
+Hold out | After a free countdown, every second your paw stays up costs you time. Drop whenever you like.
+Last paws up | The last players still holding win the cards and pay the time they held.
+Win | When the deck runs out, whoever spent the most time loses outright. Of everyone else, the most points wins.","36 cards, scorecards","Blind bidding, hidden information, push your luck",Home-printed prototype cards,,,
+nicked-em,Nicked ’Em,Prototype,2,yes,A noir heist card game of blind lures and stolen points.,2–8,,,,In the workshop,,,,"A noir heist where everyone plays two cards and keeps one. Matching picks cancel out, so the lowest card left standing steals the points, and the lures you commit blind can turn a sure thing into a getaway.",,"Commit two | Pick two cards from your hand and play them face down, with any lures you want to risk.
+Keep one | After the reveal, secretly keep one of your two cards.
+Lowest standing wins | Kept cards that match cancel each other out. The lowest card left scores its value.
+Win | After 12 rounds, the most points wins. The best card in each half earns 3 bonus points.","Number cards, lure tokens, player cards, score pad","Simultaneous selection, bluffing, hand management",Print-and-play prototype,,,
+vacancy,Vacancy,Prototype,3,yes,Hermit crabs line up for new shells.,,,,,In the workshop,,,,"A line-order card game about hermit crabs queuing up on the beach for new shells. A fresh shell washes up each round, and the cards everyone plays decide who's at the front of the line when it does.",,,"Player cards, a shell deck, three crab pieces per player","Line order, hand management",Home-printed prototype,,,
+museum-after-midnight,Museum After Midnight,Playtesting,1,yes,"Exhibits come alive, grab treasures and BOO your rivals, then race home before dawn.",2–7,,,,In playtesting,,,,"When the museum closes, the exhibits come alive. Sneak from room to room grabbing treasures, BOO your rivals into dropping theirs, and get back to your display before the sun comes up.",,"Wake up | When the lights go out, every exhibit leaves its display.
+Grab treasures | Move room to room and pick up treasure tokens.
+BOO | Scare a rival into dropping a treasure and falling back.
+Win | After four rounds, the exhibit back home with the most treasure wins.","Museum rooms, exhibit pieces, treasure tokens","Movement, take-that, set collection","Digital prototype with bots, plus a printed playtest copy",,,
 push-luck-sudoku,Push Luck Sudoku,Playtesting,2,yes,A solo push-your-luck number puzzle.,1,,,,In playtesting,,,,,,,,,,,,
-lo-shu,Lo Shu: Lion City,Pitching,1,yes,Bid for development sites and plan a nine-block district of Lion City.,2–5,20 min,,,Pitching to publishers,Available to sign,,,,,,,,,,,
+lo-shu,Lo Shu: Lion City,Pitching,1,yes,Bid for development sites and plan a nine-block district of Lion City.,2–5,20 min,,,Pitching to publishers,Available to sign,,,"Plan a nine-block district of Singapore's Lion City. Bid with your hand for numbered development sites, place them in your own 3×3 grid, and make every street add up.",,"Bid | Everyone bids a hand card from 0 to 7 for the sites on offer.
+Build | Place each site you win, numbered 1 to 9, into your own 3×3 grid.
+Score the streets | Every row, column and diagonal that adds up to a multiple of 5 scores. A line of exactly 15 scores 3.
+Win | When the grids are full, the most points wins.","Site cards 1–9, bid cards 0–7, modifier tokens","Bidding, drafting, grid building","Digital prototype with bots, plus printed cards",,,
 dark-forest,Dark Forest,Pitching,2,yes,"Pilot ships across a modular hex galaxy, dodging black holes and rival sight lines.",2–4,10–20 min,10+,/assets/games/dark-forest/card.jpg,Pitching to publishers,Available to sign,,,,/assets/games/dark-forest/sell-sheet.jpg,"Build the galaxy | Attach eight small tiles around the main board. The map changes every game.
 Move by the stars | A ship moves as many spaces as the stars it starts on. The space it leaves can't be landed on again.
 Stay out of sight | You can never land in a rival's straight line of sight. Black holes block sight and can't be crossed.
