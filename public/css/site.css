@@ -216,15 +216,14 @@ h1, h2, h3 { margin: 0; }
 @media (max-width: 700px) { .g-truck { width: 64px; } .acres-verbs img { width: 72px; height: 72px; } }
 .notfound { padding-top: 96px; padding-bottom: 120px; display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
 
-/* Prototype Academy. The page borrows from a print template: bleed tint, cut line, dashed safe zone. */
-.acad-hero { padding-top: 64px; padding-bottom: 64px; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 48px 64px; align-items: center; }
+/* Prototype Academy */
+.acad-hero { padding-top: 64px; padding-bottom: 64px; display: flex; }
 .acad-hero-text { display: flex; flex-direction: column; gap: 24px; }
 .acad-title { font-size: 76px; line-height: .98; font-weight: 900; font-stretch: 125%; letter-spacing: -.015em; color: var(--green); max-width: 11em; }
 .acad-name { margin: 0; font-weight: 850; font-stretch: 125%; font-size: 17px; letter-spacing: .02em; color: var(--ink); }
 .acad-actions { align-items: center; gap: 12px 24px !important; }
 .acad-yes { font-weight: 850; font-stretch: 115%; font-size: 20px; padding: 16px 28px; }
 .acad-alt { font-weight: 800; color: var(--green); text-decoration-thickness: 2px; text-underline-offset: 4px; }
-.acad-small { margin: 0; font-size: 15px; color: var(--muted); max-width: 34em; }
 .acad-proof { margin: 0 0 80px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); }
 .acad-proof div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 4px; padding: 22px 20px 22px 0; }
 .acad-proof div + div { padding-left: 20px; border-left: 1px solid #D9D6C8; }
@@ -232,24 +231,6 @@ h1, h2, h3 { margin: 0; }
 .acad-proof dt { font-size: 15px; font-weight: 700; color: var(--muted); }
 .acad-lede { margin: 0; font-size: 21px; line-height: 1.45; max-width: 30em; }
 .acad-actions { display: flex; flex-wrap: wrap; gap: 12px; }
-.acad-spec { margin: 0; display: flex; flex-direction: column; gap: 20px; width: 100%; max-width: 420px; justify-self: end; }
-.acad-spec svg { display: block; width: 100%; height: auto; font-family: Archivo, system-ui, sans-serif; }
-.acad-spec .bleed { fill: #E2DFD2; }
-.acad-spec .cut { fill: #fff; stroke: var(--ink); stroke-width: 4; }
-.acad-spec .safe { fill: none; stroke: #2E7466; stroke-width: 4; stroke-dasharray: 18 12; }
-.acad-spec .dim line { stroke: var(--muted); stroke-width: 3; }
-.acad-spec .dim text { fill: var(--muted); font-size: 36px; font-weight: 700; }
-.acad-spec .card-kicker { fill: var(--muted); font-size: 34px; font-weight: 700; }
-.acad-spec .card-title { fill: var(--green); font-size: 140px; font-weight: 900; font-stretch: 125%; }
-.acad-spec .card-rule { stroke: var(--ink); stroke-width: 3; }
-.acad-spec .card-foot { fill: var(--ink); font-size: 34px; font-weight: 700; }
-.spec-key { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; font-size: 15px; line-height: 1.4; }
-.spec-key li { display: flex; gap: 12px; align-items: baseline; }
-.spec-key .k { flex: none; width: 34px; height: 12px; position: relative; top: 1px; }
-.k-bleed { background: #E2DFD2; }
-.k-cut { border-top: 2px solid var(--ink); height: 0 !important; top: -4px !important; }
-.k-safe { border-top: 2px dashed #2E7466; height: 0 !important; top: -4px !important; }
-.spec-note { margin: 0; font-size: 14px; color: var(--muted); }
 .acad-h2 { font-size: 48px; line-height: 1.04; font-weight: 850; font-stretch: 125%; }
 .acad-h3 { font-size: 36px; line-height: 1.1; font-weight: 850; font-stretch: 120%; }
 .acad-story-band { background: #EAE7DB; }
@@ -284,8 +265,7 @@ h1, h2, h3 { margin: 0; }
 .field textarea { resize: vertical; min-height: 110px; }
 .field textarea::placeholder { color: inherit; opacity: .6; }
 @media (max-width: 900px) {
-  .acad-hero, .acad-story { grid-template-columns: minmax(0, 1fr); }
-  .acad-spec { justify-self: start; }
+  .acad-story { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 700px) {
   .acad-title { font-size: 42px; }
