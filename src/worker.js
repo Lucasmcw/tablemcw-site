@@ -41,9 +41,11 @@ async function handleForm(request, env, ctx) {
   const form = String(data.get('form') || '');
   if (!FORMS[form]) return json({ ok: false, error: 'Unknown form' }, 400);
 
+  // A failed check is still saved (marked "failed") so a real person is never turned away.
+  // Filter with: SELECT * FROM submissions WHERE spam_check = 'passed';
+  let spamCheck = 'off';
   if (env.TURNSTILE_SECRET) {
-    const human = await checkTurnstile(String(data.get('cf-turnstile-response') || ''), env.TURNSTILE_SECRET, request.headers.get('CF-Connecting-IP'));
-    if (!human) return json({ ok: false, error: 'Please try again' }, 403);
+    spamCheck = await checkTurnstile(String(data.get('cf-turnstile-response') || ''), env.TURNSTILE_SECRET, request.headers.get('CF-Connecting-IP')) ? 'passed' : 'failed';
   }
 
   const fields = {};
@@ -59,12 +61,13 @@ async function handleForm(request, env, ctx) {
   const email = (fields.email || '').toLowerCase();
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254) return json({ ok: false, error: 'Please check your email address' }, 400);
 
-  await env.DB.prepare('INSERT INTO submissions (form, email, name, page, fields) VALUES (?, ?, ?, ?, ?)')
-    .bind(form, email, fields.name || null, request.headers.get('Referer') || null, JSON.stringify(fields))
+  await env.DB.prepare('INSERT INTO submissions (form, email, name, page, fields, spam_check) VALUES (?, ?, ?, ?, ?, ?)')
+    .bind(form, email, fields.name || null, request.headers.get('Referer') || null, JSON.stringify(fields), spamCheck)
     .run();
 
-  // Email Lucas a copy without making the visitor wait. Skipped until email sending is set up.
-  ctx.waitUntil(notify(env, form, fields).catch(e => console.log('notify failed', String(e))));
+  // Email Lucas a copy without making the visitor wait. Skipped until email sending is set up,
+  // and for anything that failed the spam check.
+  if (spamCheck !== 'failed') ctx.waitUntil(notify(env, form, fields).catch(e => console.log('notify failed', String(e))));
 
   return json({ ok: true });
 }
