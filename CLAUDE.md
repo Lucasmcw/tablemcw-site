@@ -33,6 +33,7 @@ Context for Claude (or any developer) picking up work on tablemcw.com. Owner: Lu
 - **Copy style:** write full, plain sentences. No clipped fragments ("Free now, free later.", "The sell sheet. Click to open."), no taglines stacked as fragments. Labels and headings can be short ("Sell Sheet").
 - `public/videos.html` — Videos. Static page; `js/videos.js` builds the player, featured cards and follow rows; the TikTok section is TikTok's profile widget (an iframe of tiktok.com/embed/@tablemcw) from its `SETTINGS` block (no Sheet).
 - `public/about.html` — About. Static page, no JS beyond the signup form.
+- `public/contact.html` — Contact (`/contact`, Dec 13). Linked from every footer only, not the nav, and marked `noindex`. Two ruled rows: order help → Allplay (help@allplay.com, allplay.com), everything else → lucas@tablemcw.com. Footer Contact column = "Contact us" + lucas@tablemcw.com; `CONTACT_EMAIL` in config.js is lucas@tablemcw.com.
 - `public/404.html` is served for unknown paths (`not_found_handling: 404-page`).
 
 ## Common jobs

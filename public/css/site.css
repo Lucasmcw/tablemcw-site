@@ -409,3 +409,23 @@ h1, h2, h3 { margin: 0; }
   .ab-credits { padding-top: 56px; padding-bottom: 56px; }
   .ab-actions .btn { flex: 1 1 100%; }
 }
+
+/* ---------- Contact page (/contact, footer link only) ---------- */
+.ct { padding-top: 80px; padding-bottom: 96px; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 32px 64px; }
+.ct-head { display: flex; flex-direction: column; gap: 16px; }
+.ct-head p { margin: 0; color: var(--muted); max-width: 24em; }
+.ct-row { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 7fr); gap: 12px 40px; padding: 32px 0 36px; border-top: 1px solid #C9C5B5; }
+.ct-row:last-child { border-bottom: 1px solid #C9C5B5; }
+.ct-label { font-size: 13px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--green); padding-top: 6px; }
+.ct-body { display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
+.ct-body p { margin: 0; max-width: 34em; }
+.ct-email { font-size: 34px; line-height: 1.1; font-weight: 700; color: var(--ink); text-decoration: none; border-bottom: 3px solid var(--gold); overflow-wrap: anywhere; }
+.ct-email:hover { color: var(--green); }
+.ct-note { font-size: 15px; color: var(--muted); }
+.ct-note a { color: var(--green); font-weight: 700; }
+@media (max-width: 900px) { .ct { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 560px) {
+  .ct { padding-top: 56px; padding-bottom: 64px; }
+  .ct-row { grid-template-columns: minmax(0, 1fr); padding: 24px 0 28px; }
+  .ct-email { font-size: 26px; }
+}

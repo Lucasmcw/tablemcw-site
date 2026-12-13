@@ -17,7 +17,7 @@ window.TABLEMCW = {
   // Cloudflare Turnstile spam check (invisible). Public key; the secret lives in Cloudflare.
   TURNSTILE_SITE_KEY: '0x4AAAAAAGtQQ1Np2BxASCdb',
 
-  CONTACT_EMAIL: 'contact@tablelm.com',
+  CONTACT_EMAIL: 'lucas@tablemcw.com',
 
   // Status text that only repeats the board column a game sits in.
   // A status in this list is not shown on the home cards.
