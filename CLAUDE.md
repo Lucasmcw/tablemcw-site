@@ -1,0 +1,44 @@
+# TableMCW website — read this first
+
+Context for Claude (or any developer) picking up work on tablemcw.com. Owner: Lucas McWhirter. Read this file and `docs/design-system.md` before changing anything; open other files only when the task needs them.
+
+## Rules that never change
+1. **No AI-generated illustrations or significant iconography.** Only real art (Dylan Chase's Acres art, Carson Olesch's art when ready), real photos of prototypes, and typography. Simplify or drop an animation rather than fake art.
+2. **Self-sustaining, no AI at runtime.** Plain HTML/CSS/JS, no framework, no build step, no AI calls. Anyone must be able to edit it.
+3. **Prototypes are never publicly playable.** Publishers see the sell sheet and request a demo (that's how Lucas collects publisher emails). Sell sheets are public, no contact info needed.
+4. **Nothing depends on Allplay.** Lucas works at Allplay; no TableMCW file, account or repo may live in an Allplay account. Use lucas@tablemcw.com (Google) and GitHub `Lucasmcw`.
+5. Follow the project's anti-"AI aesthetic" design directive: no purple/blue gradients, glass cards, emoji, generic icon sets, centered-everything hero sections.
+
+## Where things live
+| What | Where |
+|---|---|
+| Site code | GitHub `Lucasmcw/tablemcw-site`, branch `main`. Everything public is in `public/` |
+| Hosting | Cloudflare Worker `tablemcw` (static assets), account lucasmcwhir@gmail.com. Every push to `main` deploys in ~1 min (`npx wrangler deploy`, config in `wrangler.jsonc`) |
+| Live (temporary) | https://tablemcw.lucasmcwhir.workers.dev — tablemcw.com still points at Wix until the domain is moved |
+| Game text | Google Sheet "TableMCW Games" (id `17zSuYSJf-rwBrDWGg5ukdhcAfzYOR7LEsPflgT1bUPo`, tab `Games`), Drive of lucas@tablemcw.com. Published CSV link is in `public/js/config.js` |
+| Game working files | Drive folder "TableMCW Website/Games/<game-id>/" (private). Site pictures are copied into `public/assets/games/<game-id>/` |
+| Settings | `public/js/config.js` (Sheet link, form endpoint, contact email, stage columns) |
+| Handbook for Lucas | `README.md` (plain English) |
+| Design mockups | claude.ai artifacts: home page canvas `ba9d1feb-9dec-40bd-9bba-cf5ec8f2b730`, game page template `f094e8a5-3225-4cde-ad02-b81acb54ace9`, brand kit `b4991bfc-7947-45f6-a869-5ea25e932edb`, logo animation `f3b92bd4-198b-41d1-880d-b7a6dc51af06` |
+
+## How the pages work
+- `public/index.html` — home. Hand-built sections; only the game board (`#board`) and the publisher form's game list come from the Sheet (`js/home.js`).
+- `public/game.html` — one template for every game. `/games/<id>` is rewritten to it by `public/_redirects` (`/games/* /game 200`); `js/game.js` fills it from the Sheet row with that id. Empty cells hide their section.
+- `js/games.js` loads the Sheet CSV, falls back to `public/data/games.csv`, and has helpers (`gameHelpers.el`, `.chips`, `.safeUrl`, `.pageUrl`, `.stageColor`). Always build DOM with `textContent`, never `innerHTML` with Sheet data.
+- `js/forms.js` handles every `<form data-form="…">`: POSTs to `FORM_ENDPOINT` if set, else opens a mailto to `CONTACT_EMAIL`. Include the hidden `_gotcha` honeypot.
+- Fonts are self-hosted in `public/assets/fonts` (Archivo variable, Alfa Slab One). Don't add Google Fonts links.
+- `public/404.html` is served for unknown paths (`not_found_handling: 404-page`).
+
+## Common jobs
+- **New page:** copy `docs/page-template.html` to `public/<name>.html` (served at `/<name>`), reuse classes from `docs/design-system.md`, add a nav/footer link in every page if it belongs there (nav and footer are repeated in each HTML file).
+- **New Sheet column:** add the header in the Sheet's row 1 (lowercase_with_underscores), read it in `js/game.js` / `js/home.js`, document it in README.md's column table, and add the column to `public/data/games.csv`.
+- **Publish pictures for a game:** download from the game's Drive folder, resize (max ~1600px, JPG q≈85 or WebP), commit to `public/assets/games/<id>/`, put the path in the Sheet (`card_image`, `sell_sheet`, or one per line in `photos`).
+- **Check before pushing:** load the page at desktop (1440) and phone (390) widths; no horizontal scroll, no console errors.
+
+## Open to-dos (Dec 2026)
+- Forms: Lucas to create a Formspree (or similar) form with contact@tablelm.com; paste endpoint into `FORM_ENDPOINT`.
+- Domain: move tablemcw.com DNS to Cloudflare, add custom domains `tablemcw.com` + `www` to the Worker.
+- Content gaps in the Sheet: Vacancy how-to-play; Push Luck Sudoku and Wondrous details; Wondrous buy link.
+- Dark Forest sell sheet needs a clean version (still says "Play online!", has a personal Gmail and typos).
+- Acres how-to-play video (the button links to youtube.com/@TableMCW until it exists).
+- Not built yet: Videos page (nav links to YouTube), About page, Prototype Academy content, BoardGameGeek link.
