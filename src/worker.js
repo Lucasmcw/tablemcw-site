@@ -12,7 +12,8 @@ const FORMS = {
   'game-request': 'Publisher request (game page)',
   signup: 'Stay up to date sign-up',
   academy: 'Prototype Academy help request',
-  toolkit: 'Prototype Academy Toolkit download'
+  toolkit: 'Prototype Academy Toolkit download',
+  contact: 'Contact page message'
 };
 
 const MAX_BODY = 20000;   // bytes; real submissions are far smaller

@@ -22,34 +22,80 @@
 </header>
 <main id="main">
 
-<!-- Contact (linked from the footer only, not the nav). Two ruled rows: order help goes to Allplay, everything else goes to Lucas. -->
+<!-- Contact (footer link only, noindex). Structure follows bitewinggames.com/contact-2: a heading, then one ruled row per kind of question, then a general message form. -->
 <section class="wrap ct" aria-labelledby="ct-h">
 <div class="ct-head">
 <h1 id="ct-h" class="big">Contact us</h1>
-<p>Most messages we get are about an order, so that comes first. If you need anything else, write to me directly.</p>
+<p>Do you have a question, want to work together, or just want to talk about games? We'd love to hear from you. Find the question that fits below, and it will point you to the fastest answer.</p>
 </div>
 
 <div class="ct-list">
-<section class="ct-row" aria-labelledby="ct-orders-h">
-<h2 id="ct-orders-h" class="ct-label">Help with an order</h2>
-<div class="ct-body">
-<p>Our games are sold and shipped by Allplay, so their team handles orders. Email them about shipping, missing or damaged pieces, returns, refunds, or anything else about a purchase.</p>
-<a class="ct-email" href="mailto:help@allplay.com">help@allplay.com</a>
-<p class="ct-note">You can also find order details and the rest of their catalog at <a href="https://www.allplay.com/" target="_blank" rel="noopener">allplay.com</a>.</p>
+<section class="ct-row" aria-labelledby="ct-q1">
+<h2 id="ct-q1" class="ct-q">Damaged game? Missing a piece? Where's my order?</h2>
+<div class="ct-a">
+<p>Our games are sold and shipped by Allplay, so their team takes care of orders. If a piece is missing or damaged, request a replacement on Allplay's replacement parts page. For order confirmations, tracking, returns or refunds, email Allplay's help team.</p>
+<p class="ct-links"><a href="https://allplay.com/replacement-parts" target="_blank" rel="noopener">Request a replacement part</a><a href="mailto:help@allplay.com">help@allplay.com</a></p>
 </div>
 </section>
 
-<section class="ct-row" aria-labelledby="ct-other-h">
-<h2 id="ct-other-h" class="ct-label">Everything else</h2>
-<div class="ct-body">
-<p>Publishers, playtesters, press, Prototype Academy questions, or just a hello all come straight to me. I read every email myself.</p>
-<a class="ct-email" href="mailto:lucas@tablemcw.com">lucas@tablemcw.com</a>
-<p class="ct-note">If you're a publisher and want to see a game, the <a href="/#publishers">demo request form</a> is the quickest way to set one up.</p>
+<section class="ct-row" aria-labelledby="ct-q2">
+<h2 id="ct-q2" class="ct-q">Are you a publisher?</h2>
+<div class="ct-a">
+<p>Every game's sell sheet is on its own page, and you can read it without signing up. If one catches your eye, request a demo and I'll walk you through a full game online.</p>
+<p class="ct-links"><a href="/#publishers">Request a demo</a><a href="/#shelf">See the games</a></p>
+</div>
+</section>
+
+<section class="ct-row" aria-labelledby="ct-q3">
+<h2 id="ct-q3" class="ct-q">Are you a retailer?</h2>
+<div class="ct-a">
+<p>If you'd like to carry one of our games in your store, email me and I'll put you in touch with the right person.</p>
+<p class="ct-links"><a href="mailto:lucas@tablemcw.com?subject=Retail%20inquiry">lucas@tablemcw.com</a></p>
+</div>
+</section>
+
+<section class="ct-row" aria-labelledby="ct-q4">
+<h2 id="ct-q4" class="ct-q">Are you a game designer?</h2>
+<div class="ct-a">
+<p>TableMCW publishes only my own designs, so I'm not taking pitches. If you're making your own game, Prototype Academy shows you how I build prototypes for free, and you can ask me to help build yours.</p>
+<p class="ct-links"><a href="/prototype-academy">Visit Prototype Academy</a></p>
+</div>
+</section>
+
+<section class="ct-row" aria-labelledby="ct-q5">
+<h2 id="ct-q5" class="ct-q">Are you a content creator?</h2>
+<div class="ct-a">
+<p>If you'd like to review, stream or make a video about one of our games, email me with a link to your channel and the game you're interested in.</p>
+<p class="ct-links"><a href="mailto:lucas@tablemcw.com?subject=Content%20creator">lucas@tablemcw.com</a></p>
+</div>
+</section>
+
+<section class="ct-row" aria-labelledby="ct-q6">
+<h2 id="ct-q6" class="ct-q">Are you an artist or graphic designer?</h2>
+<div class="ct-a">
+<p>I hire illustrators and graphic designers for upcoming games. Email me a link to your portfolio and tell me what kind of work you like to do.</p>
+<p class="ct-links"><a href="mailto:lucas@tablemcw.com?subject=Artist%20portfolio">lucas@tablemcw.com</a></p>
 </div>
 </section>
 </div>
 </section>
 
+<section id="message" class="form-dark" aria-labelledby="ct-form-h">
+<form class="wrap form-row" data-form="contact" data-subject="Message from tablemcw.com" data-thanks="Thanks! Your message is on its way, and I'll reply soon.">
+<div class="form-intro">
+<h2 id="ct-form-h">Get in touch with us.</h2>
+<p>If your question doesn't fit any of the ones above, send a message here. You can also email me directly at <a href="mailto:lucas@tablemcw.com" style="color:var(--gold);font-weight:700">lucas@tablemcw.com</a>.</p>
+</div>
+<div class="fields">
+<label class="field">Name<input type="text" name="name" autocomplete="name" required></label>
+<label class="field">Email<input type="email" name="email" autocomplete="email" required></label>
+<label class="field full">Message<textarea name="message" rows="5" required></textarea></label>
+<div class="hp" aria-hidden="true"><label>Leave this empty<input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
+<button type="submit" class="btn btn-gold full">Send</button>
+<p class="form-status full" role="status"></p>
+</div>
+</form>
+</section>
 </main>
 <footer class="footer">
 <div class="wrap footer-row">
