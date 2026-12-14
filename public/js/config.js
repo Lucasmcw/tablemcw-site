@@ -27,8 +27,8 @@ window.TABLEMCW = {
   // A game's "stage" in the Sheet must match one of these names.
   STAGES: [
     { name: 'Prototype',   color: '#5E6660' },
-    { name: 'Playtesting', color: '#2E7466' },
-    { name: 'Pitching',    color: '#A35F14' },
-    { name: 'Published',   color: '#1E3A2F' }
+    { name: 'Playtesting', color: '#2F6B3F' },
+    { name: 'Pitching',    color: '#8C7A3B' },
+    { name: 'Published',   color: '#0B3D2E' }
   ]
 };

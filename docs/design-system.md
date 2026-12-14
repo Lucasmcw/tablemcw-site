@@ -3,15 +3,22 @@
 Everything below exists in `public/css/site.css`. Reuse these before writing new CSS. Keep new CSS in that one file.
 
 ## Colors
+Palette chosen Dec 13, 2026 (replaced the old dark green #1E3A2F / gold #F2B33D). Five brand colors: #0B3D2E · #2F6B3F · #F2C94C · #8C7A3B · #F7F3E8. Usage follows Lucas's reference (an eco-brand landing page): cream page, deep-green type and dark buttons, yellow primary buttons and bands, thin deep-green rules between sections.
+
 | Token | Hex | Use |
 |---|---|---|
-| `--green` | #1E3A2F | Brand green: header, footer, featured section, publisher form on game pages |
-| `--gold` | #F2B33D | Primary buttons, selected tabs, "Prototype Academy" link |
-| `--cream` | #F4F2EA | Page background, text on dark |
-| `--ink` | #1B1F1C | Body text, dark sections (`.form-dark`), secondary buttons |
+| `--green` | #0B3D2E | Deep green: logo, nav, headings, dark buttons (Learn More, Sign up), footer, dark sections (`.form-dark`, game-page header, About intro), the 2px rule under the header |
+| `--mid` (alias `--sage`) | #2F6B3F | Green: link hover, Learn More hover, Playtesting stage, second About circle |
+| `--gold` | #F2C94C | Yellow: primary buttons (Buy Games, Request a demo), signup band, Prototype Academy underline, labels on deep green |
+| `--bronze` | #8C7A3B | Pitching stage; small accents only (too dark-gold for body text on green) |
+| `--cream` | #F7F3E8 | Page background, header/hero background, text on deep green |
+| `--ink` | #1B1F1C | Body text only (no longer a background) |
 | `--muted` | #4A544E | Secondary text, table labels |
-| Stage colors | Prototype #5E6660 · Playtesting #2E7466 · Pitching #A35F14 · Published #1E3A2F | Board columns and the stage bar (set in `js/config.js`) |
-| Lanes / tints | #EAE7DB lanes, #E2DFD2 inactive steps, #F7F6F0 card footers | |
+| `--deep` | #062A1F | Hover shade of deep green |
+| `--sand` | #ECE5D2 | Light bands, board lanes, image placeholders |
+| Stage colors | Prototype #5E6660 · Playtesting #2F6B3F · Pitching #8C7A3B · Published #0B3D2E | Board columns and the stage bar (set in `js/config.js`) |
+
+The header (`.bar`) is cream with deep-green text and a 2px deep-green bottom rule; the nav logo is `assets/brand/logo-tag-green.svg` (deep green). The footer uses the cream `logo-tag.svg`. Don't put yellow text on cream (too faint); use deep green.
 
 ## Type
 - **One font only: Archivo**, at normal width, in two weights: 400 (regular) and 700 (bold). No condensed/expanded widths (`font-stretch`), no other families, Acres included.
