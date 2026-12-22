@@ -10,7 +10,6 @@ Everything visitors see is in the `public` folder. `wrangler.jsonc` holds Cloudf
 |---|---|
 | `index.html` | Home page |
 | `game.html` | The page for every game. `/games/dark-forest` shows Dark Forest, `/games/acres` shows Acres, and so on. |
-| `prototype-academy.html` | "Coming soon" page with a sign-up box |
 | `404.html` | Shown for any address that doesn't exist |
 | `js/config.js` | **Settings: the only code file you normally touch** (Sheet link, form service, contact email, board columns) |
 | `data/games.csv` | Backup copy of the games list, used when the Google Sheet can't be reached |
@@ -90,7 +89,7 @@ Every form on the site (publisher demo requests, game-page requests, "stay up to
 
 - **The code:** `src/worker.js`. It runs only for addresses starting with `/api/`. It checks the visitor is human (Cloudflare Turnstile, invisible), then saves the answers.
 - **Where answers go:** Cloudflare → **Storage & databases → D1 → `tablemcw-forms`**, table `submissions` (one row per form sent: date, form, email, name, page, all answers, and `spam_check`: `passed`, or `failed` if Cloudflare thought it was a bot. Failed ones are kept rather than refused so no real person is lost; they don't trigger email copies). To read them: open the database → **Console** → run `SELECT * FROM submissions ORDER BY id DESC;`. To export the Toolkit list for an email tool later: `SELECT email, created_at FROM submissions WHERE form = 'toolkit' AND spam_check = 'passed';`.
-- **The Toolkit PDF:** `public/downloads/prototype-academy-toolkit.pdf`. Replace that file (same name) to update it. The download button appears after someone enters their email.
+- **Prototype Academy is hidden (Dec 21, 2026).** The page and the Toolkit PDF were moved to `archive/prototype-academy/`, outside `public/`, so they aren't on the site, and every link to them was removed. To bring it back, move both files back (`public/prototype-academy.html` and `public/downloads/prototype-academy-toolkit.pdf`) and re-add the nav and footer links.
 - **Spam check:** Turnstile widget "tablemcw.com forms" (Cloudflare → Turnstile). Its public key is `TURNSTILE_SITE_KEY` in `js/config.js`; its secret is stored on the Worker as the secret `TURNSTILE_SECRET`. If you add a new domain, add it to the widget's hostnames.
 - **Adding a form:** give it `data-form="name"` and add that name to the `FORMS` list at the top of `src/worker.js`.
 
