@@ -90,9 +90,9 @@ The 36 posts from the old Wix blog keep their original text, publish dates and a
 **Add a post:**
 1. Copy `docs/post-template.html` to `public/post/<short-name>.html` and fill in the title, date and text. Its address will be tablemcw.com/post/short-name.
 2. Put its pictures in `public/assets/blog/<short-name>/`.
-3. In `public/blog.html`, copy the newest `<li>`, paste it at the top of its year, and change the link, date, title and text.
+3. In `public/blog.html`, copy the newest `<li>`, paste it at the top of its year, and change the link, date, title, text and thumbnail (264 × 198 pixels).
 
-**Pictures and PDFs still on Wix:** the moved posts load their pictures and three PDFs from Wix. Don't cancel Wix or delete its media until they are copied here. `docs/blog-pictures.csv` lists each picture and where it goes. Cloudflare allows 25 MB per file, and `3.12Acres-Rules.pdf` is 228 MB.
+**PDFs still on Wix:** three posts link to PDFs that are still stored on Wix. Don't cancel Wix until they are copied into `public/downloads/` and the links are changed. Cloudflare allows 25 MB per file, and `3.12Acres-Rules.pdf` is 228 MB. The post pictures are already copied, in `public/assets/blog/`.
 
 ## Forms
 
