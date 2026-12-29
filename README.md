@@ -83,6 +83,17 @@ Every few months, download the Sheet as CSV and replace `public/data/games.csv` 
 
 **Change the play time etc. for Acres in the featured section:** edit the numbers in `public/index.html` near "players / minutes / ages".
 
+## Blog
+
+The 36 posts from the old Wix blog keep their original text, publish dates and addresses. Each post is one file in `public/post/`; the list is `public/blog.html`.
+
+**Add a post:**
+1. Copy `docs/post-template.html` to `public/post/<short-name>.html` and fill in the title, date and text. Its address will be tablemcw.com/post/short-name.
+2. Put its pictures in `public/assets/blog/<short-name>/`.
+3. In `public/blog.html`, copy the newest `<li>`, paste it at the top of its year, and change the link, date, title and text.
+
+**Pictures and PDFs still on Wix:** the moved posts load their pictures and three PDFs from Wix. Don't cancel Wix or delete its media until they are copied here. `docs/blog-pictures.csv` lists each picture and where it goes. Cloudflare allows 25 MB per file, and `3.12Acres-Rules.pdf` is 228 MB.
+
 ## Forms
 
 Every form on the site (publisher demo requests, game-page requests, "stay up to date", the Prototype Academy help request and the Toolkit download) is handled by the site itself, no outside service:

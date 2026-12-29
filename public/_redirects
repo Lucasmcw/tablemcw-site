@@ -1,2 +1,4 @@
 /games/*  /game  200
 /games  /#shelf  302
+/my-blog  /blog  301
+/my-blog/*  /blog  301
