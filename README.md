@@ -87,10 +87,44 @@ Every few months, download the Sheet as CSV and replace `public/data/games.csv` 
 
 The 36 posts from the old Wix blog keep their original text, publish dates and addresses. Each post is one file in `public/post/`; the list is `public/blog.html`.
 
-**Add a post:**
+### Write posts in Google Docs
+
+In the lucas@tablemcw.com Drive, open **TableMCW Website → Blog**. It has two folders:
+
+- **Drafts:** nothing in here is public.
+- **Published:** every Google Doc in here is a post on the site.
+
+Move a doc into Published to post it. Edit it there to update the post. Move it back to Drafts to take it off the site. Changes show up within about 15 minutes, once you've stopped typing for 3 minutes. Anything in Published is public, so do big rewrites in a copy.
+
+| In the doc | On the site |
+|---|---|
+| The doc's name | The title. Renaming the doc changes the title but not the web address. |
+| A date alone on the first line, like `March 3, 2027` | The post's date. Without one, it's the day the post was first published. |
+| Heading 1 or 2, and Heading 3 | A heading, and a smaller heading |
+| Bold, italics, strikethrough, links, lists, tables, dividers | The same |
+| One picture on a line | A full-width picture, or smaller if you shrink it in the doc |
+| An italic line right under a picture | The picture's caption |
+| Two or more pictures on one line | A photo grid |
+| A YouTube link alone on a line | A video player |
+
+Font choices, text colors, comments, footnotes and drawings don't carry over. Crop pictures before you add them, because a crop made inside the doc is ignored. Use JPG or PNG pictures. Only Google Docs count, not Word files, and only the doc's first tab is used.
+
+If a post can't be published, Google emails lucas@tablemcw.com with the reason. The posts moved from Wix are never touched.
+
+### Set up Google Docs publishing (once)
+
+1. **Make a GitHub key.** On github.com, signed in as Lucasmcw: profile picture → **Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token**. Name it `TableMCW blog`. Pick the longest expiration offered. Under Repository access choose **Only select repositories** → `tablemcw-site`. Under Permissions add **Contents** and set it to **Read and write**. Generate it and copy it. Treat it like a password and never share it.
+2. **Make the script.** Go to script.google.com signed in as **lucas@tablemcw.com** → **New project**. Name it `TableMCW blog`. Delete what's in the editor, paste in all of `tools/blog-from-google-docs.gs`, and save.
+3. **Add the key.** In the script: gear icon (**Project Settings**) → **Script Properties → Add script property**. Property: `GITHUB_TOKEN`. Value: the key. Save.
+4. **Turn it on.** Back in the editor, choose `setUp` in the menu next to Run, press **Run**, and approve the access it asks for.
+
+When the key expires, posts stop updating and Google emails you. Make a new key and replace the `GITHUB_TOKEN` value. To pause publishing, run `turnOff`; to restart it, run `setUp`. To publish without waiting, run `syncNow`. After changing `docs/post-template.html`, run `rebuildAllPosts`.
+
+### Add a post by hand
+
 1. Copy `docs/post-template.html` to `public/post/<short-name>.html` and fill in the title, date and text. Its address will be tablemcw.com/post/short-name.
 2. Put its pictures in `public/assets/blog/<short-name>/`.
-3. In `public/blog.html`, copy the newest `<li>`, paste it at the top of its year, and change the link, date, title, text and thumbnail (264 × 198 pixels).
+3. In `public/blog.html`, copy the newest `<li>`, paste it at the top of its year, and change the link, date, title, text and thumbnail. Keep the `<li>` on one line.
 
 **PDFs still on Wix:** three posts link to PDFs that are still stored on Wix. Don't cancel Wix until they are copied into `public/downloads/` and the links are changed. Cloudflare allows 25 MB per file, and `3.12Acres-Rules.pdf` is 228 MB. The post pictures are already copied, in `public/assets/blog/`.
 
